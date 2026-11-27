@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import ImagePlaceholder from './components/ImagePlaceholder';
+import HeroCarousel from './components/HeroCarousel';
 
 const SLIDES = [
   { id: 'home', label: 'HOME' },
@@ -168,12 +169,9 @@ export default function Home() {
       <main className="text-white">
         {/* Home */}
         <section id="home" className="relative flex min-h-screen flex-col items-center justify-center px-8 pt-28 pb-24 text-center">
-          <div className="flex flex-col items-center">
-            <div className="mb-8 flex gap-3" aria-hidden="true">
-              <span className="block h-24 w-0.5 origin-top bg-[#0055cf] animate-line-emerge-1" />
-              <span className="block h-32 w-0.5 origin-top bg-[#0055cf] animate-line-emerge-2" />
-              <span className="block h-20 w-0.5 origin-top bg-[#0055cf] animate-line-emerge-3" />
-            </div>
+          <HeroCarousel />
+          <div className="relative z-10 flex flex-col items-center">
+            <img src="/brain 3333 copy.svg" alt="" aria-hidden="true" className="mb-1 h-40 w-auto md:h-64" />
             <h1
               className="text-5xl font-light tracking-[0.3em] md:text-7xl"
               style={{ textShadow: SHADOW_LG, animation: 'text-glow 6s ease-in-out infinite' }}
@@ -183,12 +181,6 @@ export default function Home() {
             <p className="mt-6 text-lg tracking-widest text-brand-accent-light md:text-xl" style={{ textShadow: SHADOW_MD }}>
               Intelligence, engineered.
             </p>
-          </div>
-
-          <div className="mt-12 grid w-full max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
-            <ImagePlaceholder label="Hero render image" className="h-28 md:h-36" />
-            <ImagePlaceholder label="Feel good image" className="h-28 md:h-36" />
-            <ImagePlaceholder label="Technology and renewables image" className="h-28 md:h-36" />
           </div>
 
           <button
