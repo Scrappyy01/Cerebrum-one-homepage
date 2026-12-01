@@ -12,9 +12,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DESCRIPTION =
+  "Fortis Cerebrum One is a proposed next generation data centre at Stapylton, in the Northern Gold Coast. Powering our digital future.";
+
 export const metadata: Metadata = {
-  title: "Cerebrum One",
-  description: "Cerebrum One",
+  metadataBase: new URL("https://www.fortiscerebrum.com"),
+  title: "Fortis Cerebrum One | Powering our digital future",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Fortis Cerebrum One | Powering our digital future",
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "Fortis Cerebrum One",
+    images: [{ url: "/hero-datacentre.png", alt: "Fortis Cerebrum One data centre render" }],
+    locale: "en_AU",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
