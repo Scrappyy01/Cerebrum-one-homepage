@@ -11,8 +11,13 @@ export async function clientIp() {
   return h.get('cf-connecting-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? undefined;
 }
 
+// Cloudflare's published test secret (always passes). Used only in development when no key is set,
+// so the forms and the assistant work locally without a Cloudflare account.
+const DEV_TEST_SECRET = '1x0000000000000000000000000000000AA';
+
 export async function verifyTurnstile(token: string | null | undefined): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const secret =
+    process.env.TURNSTILE_SECRET_KEY || (process.env.NODE_ENV === 'development' ? DEV_TEST_SECRET : undefined);
   if (!secret) {
     console.error('Bot check is not configured: set TURNSTILE_SECRET_KEY.');
     return false;

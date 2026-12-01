@@ -1,60 +1,179 @@
-import { BoltIcon, PinIcon, RoadIcon, CommunityIcon, ServerIcon } from './icons';
+'use client';
+
+import { useEffect, useState, type ReactNode } from 'react';
+import Image from 'next/image';
+import {
+  Apps,
+  ChipCircuit,
+  CloudComputing,
+  HomeFront,
+  Location,
+  Power,
+  Road,
+  Telecommunications,
+  VideoPlay,
+} from '@carbon/pictograms-react';
+import { PinIcon, ServerIcon, ShieldIcon } from './icons';
 import LocationMap from './LocationMap';
 import SectionHeader, { type SectionProps } from './SectionHeader';
-import { BODY, CARD, H3, ICON_BADGE } from './ui';
+import useInView from './useInView';
+import { BIG_ICON, BODY, CARD, H3, ICON_BADGE } from './ui';
 
-const KEY_FACTS = [
-  { value: '1GW', label: 'of critical compute infrastructure' },
-  { value: 'Stapylton', label: '50 Johnstone Road, northern Gold Coast' },
-  { value: 'Industrial', label: 'within an established industrial and logistics corridor' },
+type Stat = { value: number; format?: (n: number) => string; prefix?: string; suffix?: string; label: string; text?: string };
+
+const STATS: Stat[] = [
+  { value: 1000, format: (n) => n.toLocaleString('en-AU'), suffix: ' MW', label: '(1GW) of critical compute infrastructure' },
+  { value: 2031, format: (n) => String(n), label: 'target start of operations' },
+  { value: 24, suffix: '/7', label: 'always-on infrastructure, operating around the clock' },
+  { value: 0, text: 'Stapylton', label: "within the northern Gold Coast's industrial and logistics corridor" },
+];
+
+const POWERS: { icon: ReactNode; label: string }[] = [
+  { icon: <CloudComputing />, label: 'Cloud computing' },
+  { icon: <Telecommunications />, label: 'Digital communications' },
+  { icon: <VideoPlay />, label: 'Streaming' },
+  { icon: <Apps />, label: 'Business applications' },
+  { icon: <ChipCircuit />, label: 'Artificial intelligence' },
 ];
 
 const WHY_STAPYLTON = [
-  { icon: <PinIcon />, text: "Embedded within City of Gold Coast's Stapylton Industrial Area Expansion Investigation" },
-  { icon: <RoadIcon />, text: 'Proximity to major transport and infrastructure corridors' },
-  { icon: <BoltIcon />, text: 'Access to high-capacity electricity infrastructure' },
-  { icon: <CommunityIcon />, text: 'Separation from established residential communities' },
+  { icon: <Location />, title: 'Planned industrial area', text: "Embedded within City of Gold Coast's Stapylton Industrial Area Expansion Investigation" },
+  { icon: <Road />, title: 'Connected', text: 'Proximity to major transport and infrastructure corridors' },
+  { icon: <Power />, title: 'Powered', text: 'Access to high-capacity electricity infrastructure' },
+  { icon: <HomeFront />, title: 'Separated', text: 'Separation from established residential communities' },
 ];
 
-export default function Overview({ reveal }: SectionProps) {
-  return (
-    <div className="w-full max-w-5xl text-center">
-      <SectionHeader title="Overview" reveal={reveal}>
-        <p>
-          Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically
-          located within the northern Gold Coast&apos;s established industrial and logistics corridor.
-        </p>
-        <p>
-          Designed to support Australia&apos;s growing digital economy, the project will provide 1GW of critical compute
-          infrastructure to power the technologies, services and innovations we rely on every day.
-        </p>
-      </SectionHeader>
+/** Counts up from zero to the value once `start` is true (shows the final value straight away for reduced motion) */
+// Years count up from a nearby value rather than from zero
+const startValue = (value: number) => (value > 1900 ? value - 12 : 0);
 
-      <dl className={`mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 ${reveal('delay-300')}`}>
-        {KEY_FACTS.map((f) => (
-          <div key={f.value} className={`${CARD} p-5`}>
-            <dt className="sr-only">{f.label}</dt>
+function CountUp({ stat, start }: { stat: Stat; start: boolean }) {
+  const [n, setN] = useState(() => startValue(stat.value));
+  useEffect(() => {
+    if (!start) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = startValue(stat.value);
+    const duration = reduce ? 0 : 1600;
+    const t0 = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const t = duration ? Math.min(1, (now - t0) / duration) : 1;
+      const eased = 1 - (1 - t) ** 3;
+      setN(Math.round(from + (stat.value - from) * eased));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [start, stat.value]);
+
+  const shown = stat.format ? stat.format(n) : String(n);
+  return (
+    <span className="tabular-nums">
+      {stat.prefix}
+      {shown}
+      {stat.suffix}
+    </span>
+  );
+}
+
+export default function Overview({ reveal }: SectionProps) {
+  const { ref: bannerRef, inView: bannerInView } = useInView<HTMLElement>('0px 0px -10% 0px');
+  const { ref: statsRef, inView: statsInView } = useInView<HTMLDListElement>('0px');
+
+  return (
+    <div className="w-full max-w-6xl text-center">
+      <SectionHeader title="Overview" reveal={reveal} />
+
+      {/* Feature banner: concept render with the key message */}
+      <figure
+        ref={bannerRef}
+        className={`relative mt-8 min-h-136 overflow-hidden border border-brand-accent/40 text-left shadow-[0_0_50px_rgba(31,138,224,0.25)] md:min-h-120 ${reveal('delay-200')}`}
+      >
+        <Image
+          src="/hero-campus-exterior.webp"
+          alt="Concept render of the proposed Fortis Cerebrum One data centre campus"
+          fill
+          sizes="(min-width: 1152px) 1152px, 100vw"
+          className={`object-cover transition-transform duration-6000 ease-out ${bannerInView ? 'scale-100' : 'scale-110'}`}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 to-black/20 md:bg-linear-to-r md:from-black/90 md:via-black/65 md:to-transparent" />
+        <figcaption className="relative flex min-h-136 flex-col justify-end p-6 md:min-h-120 md:w-3/5 md:justify-center md:p-12">
+          <p className="flex items-center gap-2 text-xs tracking-[0.2em] text-brand-accent-light">
+            <span className="[&>svg]:h-4 [&>svg]:w-4">
+              <PinIcon />
+            </span>
+            50 JOHNSTONE ROAD, STAPYLTON
+          </p>
+          <h3 className="mt-4 text-3xl leading-tight font-light text-white md:text-5xl">
+            Powering Australia&apos;s growing digital economy
+          </h3>
+          <p className="mt-5 text-sm leading-relaxed text-white/85 md:text-base">
+            Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically
+            located within the northern Gold Coast&apos;s established industrial and logistics corridor.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">
+            Designed to support Australia&apos;s growing digital economy, the project will provide{' '}
+            <strong className="font-medium text-white">1GW of critical compute infrastructure</strong> to power the
+            technologies, services and innovations we rely on every day.
+          </p>
+        </figcaption>
+        <span className="absolute top-4 right-4 border border-white/30 bg-black/40 px-2.5 py-1 text-[10px] tracking-[0.2em] text-white/75 backdrop-blur-sm">
+          CONCEPT RENDER
+        </span>
+      </figure>
+
+      {/* Key figures that count up as they come into view */}
+      <dl ref={statsRef} className={`mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4 ${reveal('delay-300')}`}>
+        {STATS.map((s) => (
+          <div key={s.label} className={`${CARD} relative overflow-hidden p-5 text-left`}>
+            <span className="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-brand-accent to-transparent" aria-hidden="true" />
+            <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="block text-3xl font-light text-white md:text-4xl">{f.value}</span>
-              <span className="mt-2 block text-xs tracking-wide text-brand-accent-light">{f.label}</span>
+              <span className="block text-3xl font-light text-white md:text-4xl">
+                {s.text ?? <CountUp stat={s} start={statsInView} />}
+              </span>
+              <span className="mt-2 block text-xs leading-snug text-brand-accent-light">{s.label}</span>
             </dd>
           </div>
         ))}
       </dl>
 
-      <div className={`mt-4 grid grid-cols-1 gap-4 text-left md:grid-cols-2 ${reveal('delay-300')}`}>
-        <article className={`${CARD} p-6`}>
-          <p className={BODY}>
-            From cloud computing and digital communications, to streaming, business applications and artificial
-            intelligence, data centres are the invisible infrastructure behind our increasingly connected world.
-          </p>
-          <p className={`${BODY} mt-4`}>
+      {/* What it powers */}
+      <div className={`mt-12 ${reveal('delay-300')}`}>
+        <h3 className={H3}>POWERING THE SERVICES WE RELY ON EVERY DAY</h3>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {POWERS.map((p) => (
+            <li
+              key={p.label}
+              className={`${CARD} group flex flex-col items-center gap-4 px-3 py-7`}
+            >
+              <span className={BIG_ICON}>{p.icon}</span>
+              <span className="text-sm text-white/90">{p.label}</span>
+            </li>
+          ))}
+        </ul>
+        <p className={`${BODY} mx-auto mt-5 max-w-3xl`}>
+          From cloud computing and digital communications, to streaming, business applications and artificial
+          intelligence, data centres are the invisible infrastructure behind our increasingly connected world.
+        </p>
+      </div>
+
+      {/* Our aim + what is a data centre */}
+      <div className={`mt-10 grid grid-cols-1 gap-4 text-left md:grid-cols-2 ${reveal('delay-500')}`}>
+        <article className="border border-brand-accent/60 bg-brand-accent/10 p-6 backdrop-blur-sm md:p-8">
+          <div className="flex items-center gap-3">
+            <span className={`${ICON_BADGE} h-10 w-10 border-brand-accent`}>
+              <ShieldIcon />
+            </span>
+            <h3 className={H3}>OUR AIM</h3>
+          </div>
+          <p className="mt-4 text-lg leading-relaxed font-light text-white">
             Fortis Cerebrum One aims to deliver this essential infrastructure through world-class design, advanced
             technology and a commitment to environmental responsibility and minimising impacts on surrounding
             communities.
           </p>
         </article>
-        <article className={`${CARD} p-6`}>
+        <article className={`${CARD} p-6 md:p-8`}>
           <div className="flex items-center gap-3">
             <span className={`${ICON_BADGE} h-10 w-10`}>
               <ServerIcon />
@@ -65,7 +184,7 @@ export default function Overview({ reveal }: SectionProps) {
             Data centres are purpose-built facilities that accommodate large numbers of computer servers, data storage
             systems and networking equipment.
           </p>
-          <p className={`${BODY} mt-4`}>
+          <p className={`${BODY} mt-3`}>
             Fortis Cerebrum One is being planned as a modern, efficient and responsibly designed data centre,
             incorporating advanced cooling technology, energy efficiency measures and a strong focus on minimising impacts
             on the surrounding environment and community.
@@ -74,18 +193,19 @@ export default function Overview({ reveal }: SectionProps) {
       </div>
 
       {/* Why Stapylton? */}
-      <div className={`mt-12 grid grid-cols-1 gap-8 text-left lg:grid-cols-2 lg:items-center ${reveal('delay-500')}`}>
+      <div className={`mt-14 grid grid-cols-1 gap-8 text-left lg:grid-cols-2 lg:items-center ${reveal('delay-500')}`}>
         <div>
-          <h3 className="text-xl font-light tracking-[0.15em] text-brand-accent-light md:text-2xl">WHY STAPYLTON?</h3>
+          <h3 className="text-2xl font-light tracking-[0.15em] text-brand-accent-light md:text-3xl">WHY STAPYLTON?</h3>
           <p className={`${BODY} mt-4`}>
             The proposed site has been identified for its potential to accommodate significant digital infrastructure
             within an established industrial area.
           </p>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {WHY_STAPYLTON.map((w) => (
-              <li key={w.text} className="flex items-start gap-3 text-sm text-white/90">
-                <span className={`${ICON_BADGE} h-8 w-8 [&>svg]:h-4.5 [&>svg]:w-4.5`}>{w.icon}</span>
-                <span className="pt-1.5 leading-snug">{w.text}</span>
+              <li key={w.title} className={`${CARD} group p-5`}>
+                <span className={BIG_ICON}>{w.icon}</span>
+                <p className="mt-4 text-base font-medium text-white">{w.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-white/70">{w.text}</p>
               </li>
             ))}
           </ul>

@@ -58,3 +58,50 @@ body {
   0%, 100% { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 60px rgba(31,138,224,.4); }
   50%      { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 80px rgba(31,138,224,.75); }
 }
+
+/* Hero brain icon: a band of blue light sweeps across the circuit lines, then rests.
+   The icon itself is the mask, so only the drawn lines light up. */
+.brain-shimmer {
+  -webkit-mask: url(/brain-icon.webp) center / contain no-repeat;
+  mask: url(/brain-icon.webp) center / contain no-repeat;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(92, 176, 255, 0.55) 44%,
+    rgba(31, 138, 224, 0.95) 50%,
+    rgba(92, 176, 255, 0.55) 56%,
+    transparent 64%
+  );
+  background-size: 300% 300%;
+  animation: brain-shimmer 10s ease-in-out infinite;
+}
+@keyframes brain-shimmer {
+  0%        { background-position: 100% 100%; }
+  45%, 100% { background-position: 0% 0%; }
+}
+
+/* Soft blue glow that breathes in time with the hero title */
+.brain-glow { animation: brain-glow 2s ease-in-out infinite; }
+@keyframes brain-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(31, 138, 224, 0.35)); }
+  50%      { filter: drop-shadow(0 0 18px rgba(31, 138, 224, 0.75)); }
+}
+
+/* Chat widget: suggested questions slide up and fade in */
+@keyframes teaser-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-teaser-in { animation: teaser-in 0.45s ease-out both; }
+.animate-teaser-in:nth-child(3) { animation-delay: 0.1s; }
+.animate-teaser-in:nth-child(4) { animation-delay: 0.2s; }
+
+/* Chat launcher: soft ring that radiates out to draw the eye */
+@keyframes launcher-pulse {
+  0%        { transform: scale(1);   opacity: 0.55; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-launcher-pulse {
+  background: #7857e1;
+  animation: launcher-pulse 2.5s ease-out infinite;
+}

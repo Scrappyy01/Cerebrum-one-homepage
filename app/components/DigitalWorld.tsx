@@ -1,34 +1,35 @@
 import type { ReactNode } from 'react';
-import { BriefcaseIcon, ChipIcon, CloudIcon, HealthIcon, PlayIcon } from './icons';
+import { Ai, Briefcase, CloudStorage, Hospital, VideoPlay } from '@carbon/pictograms-react';
 import SectionHeader, { type SectionProps } from './SectionHeader';
-import ServerHall from './ServerHall';
-import { BODY, CARD, H3, ICON_BADGE } from './ui';
+import DataHallVideo from './DataHallVideo';
+import AustraliaGlobe from './AustraliaGlobe';
+import { BIG_ICON, BODY, CARD, H3 } from './ui';
 
 type Item = { icon: ReactNode; title: string; body: string };
 
 const USES: Item[] = [
   {
-    icon: <HealthIcon />,
+    icon: <Hospital />,
     title: 'Healthcare and essential services',
     body: 'Hospitals, emergency services, schools, governments and financial institutions increasingly rely on secure digital infrastructure to deliver important services.',
   },
   {
-    icon: <PlayIcon />,
+    icon: <VideoPlay />,
     title: 'Streaming and entertainment',
     body: 'When you watch a movie, listen to music or play an online game, data centres help deliver that content to your screen.',
   },
   {
-    icon: <CloudIcon />,
+    icon: <CloudStorage />,
     title: 'Cloud storage and everyday apps',
     body: 'Photos, documents, emails and online applications depend on data centres to store and access information when we need it.',
   },
   {
-    icon: <BriefcaseIcon />,
+    icon: <Briefcase />,
     title: 'Business and the economy',
     body: 'From small businesses to major industries, data centres support online transactions, communication, digital services and the systems that keep organisations operating.',
   },
   {
-    icon: <ChipIcon />,
+    icon: <Ai />,
     title: 'Artificial intelligence and emerging technologies',
     body: 'AI, scientific research and advanced digital technologies require substantial computing capacity. Modern data centres provide the infrastructure needed to support these innovations.',
   },
@@ -62,9 +63,9 @@ export default function DigitalWorld({ reveal }: SectionProps) {
       <h3 className={`mt-12 ${H3} ${reveal('delay-300')}`}>WHY DO WE NEED DATA CENTRES?</h3>
       <div className={`mt-4 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-6 ${reveal('delay-300')}`}>
         {USES.map((u, i) => (
-          <article key={u.title} className={`${CARD} p-5 ${i >= 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-            <span className={`${ICON_BADGE} h-10 w-10`}>{u.icon}</span>
-            <h4 className="mt-4 text-sm tracking-wide text-white">{u.title}</h4>
+          <article key={u.title} className={`${CARD} group p-6 ${i >= 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
+            <span className={BIG_ICON}>{u.icon}</span>
+            <h4 className="mt-5 text-base tracking-wide text-white">{u.title}</h4>
             <p className="mt-2 text-sm leading-relaxed text-white/75">{u.body}</p>
           </article>
         ))}
@@ -97,21 +98,28 @@ export default function DigitalWorld({ reveal }: SectionProps) {
         </article>
       </div>
 
-      {/* The cloud has a physical home */}
+      {/* Australia's digital infrastructure: interactive globe */}
+      <div className={`${CARD} mt-4 p-6 text-left hover:border-brand-accent/40 md:p-8 ${reveal('delay-500')}`}>
+        <AustraliaGlobe />
+      </div>
+
+      {/* The cloud has a physical home: full-bleed band that breaks out of the content column to the screen edges */}
       <figure
-        className={`relative mt-12 overflow-hidden border border-brand-accent/40 shadow-[0_0_40px_rgba(31,138,224,0.25)] ${reveal('delay-500')}`}
+        className={`relative mt-12 mx-[calc(50%-50vw)] w-screen overflow-hidden border-y border-brand-accent/40 shadow-[0_0_40px_rgba(31,138,224,0.25)] ${reveal('delay-500')}`}
       >
-        <ServerHall className="aspect-4/5 w-full sm:aspect-2/1 md:aspect-20/7" />
-        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/70 to-transparent px-5 pt-16 pb-5 text-left sm:px-8 sm:pb-7">
-          <span className="block text-xl font-light tracking-[0.12em] text-white md:text-2xl">
+        <DataHallVideo className="h-[70vh] min-h-120 w-full md:h-[75vh]" />
+        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/70 to-transparent pt-24 pb-8 text-left md:pb-12">
+          <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <span className="block text-2xl font-light tracking-[0.12em] text-white md:text-4xl">
             The cloud has a physical home.
           </span>
-          <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-white/85">
+          <span className="mt-3 block max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
             We often talk about storing information &ldquo;in the cloud&rdquo;, but the cloud isn&apos;t somewhere in the
             sky. It&apos;s made up of physical facilities, filled with sophisticated technology, operating around the
             clock. Fortis Cerebrum One is proposed to become part of this essential infrastructure to help provide the
             computing capacity Australia needs for the future.
           </span>
+          </div>
         </figcaption>
       </figure>
     </div>

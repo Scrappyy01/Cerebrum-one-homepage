@@ -1,11 +1,22 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 // Tamper-proof values for cookies: the payload is readable JSON, and an HMAC signature proves the
 // server wrote it. Used for the verification steps of "Have your say" and the assistant session,
 // so no database is needed to remember who has verified.
 
+// Development only: a per-process secret so the site works locally without .env.local.
+// Cookies signed with it stop working when the dev server restarts, which is fine locally.
+let devSecret: string | null = null;
+
 function secret() {
   const value = process.env.SESSION_SECRET;
+  if ((!value || value.length < 32) && process.env.NODE_ENV === 'development') {
+    if (!devSecret) {
+      devSecret = randomBytes(48).toString('base64url');
+      console.warn('SESSION_SECRET is not set: using a temporary development secret.');
+    }
+    return devSecret;
+  }
   if (!value || value.length < 32) {
     throw new Error('SESSION_SECRET must be set to a random string of at least 32 characters.');
   }

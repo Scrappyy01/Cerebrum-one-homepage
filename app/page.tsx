@@ -13,6 +13,7 @@ import AskQuestion from './components/AskQuestion';
 import StayConnectedForm from './components/StayConnectedForm';
 import SectionHeader from './components/SectionHeader';
 import Footer from './components/Footer';
+import ChatWidget from './components/ChatWidget';
 import { SECTIONS, type SectionId } from './content/site';
 import { SHADOW_LG, SHADOW_MD } from './components/ui';
 
@@ -111,12 +112,17 @@ export default function Home() {
         ))}
       </div>
 
-      <main className="text-white">
+      <main className="overflow-x-clip text-white">
         {/* Home: swap the carousel for the full-width animated architectural render when it is supplied */}
         <section id="home" className="relative flex min-h-screen flex-col items-center justify-center px-8 pt-32 pb-24 text-center">
           <HeroCarousel />
-          <div className="relative z-10 flex flex-col items-center">
-            <Image src="/brain-icon.webp" alt="" aria-hidden="true" width={800} height={800} priority className="mb-1 h-32 w-auto md:h-52" />
+          {/* The brain adds height above the title, so the top margin is reduced to keep the title where it was */}
+          <div className="relative z-10 mt-3 flex flex-col items-center">
+            {/* Brain size: h-64 w-64 = 256px on mobile, md:h-104 md:w-104 = 416px from tablet up (keep `sizes` in step) */}
+            <div className="relative -mb-6 h-64 w-64 md:-mb-20 md:h-104 md:w-104" aria-hidden="true">
+              <Image src="/brain-icon.webp" alt="" fill priority sizes="(min-width: 768px) 416px, 256px" className="brain-glow object-contain" />
+              <span className="brain-shimmer absolute inset-0" />
+            </div>
             <h1
               className="text-4xl font-light tracking-[0.25em] sm:text-5xl md:text-7xl"
               style={{ textShadow: SHADOW_LG, animation: 'text-glow 6s ease-in-out infinite' }}
@@ -201,6 +207,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <ChatWidget />
     </>
   );
 }

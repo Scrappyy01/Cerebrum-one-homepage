@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
-import { CommunityIcon, CoolingIcon, DropletIcon, ShieldIcon, SunIcon } from './icons';
+import { DataCenters, Raindrop, Snowflake, SolarPanel, Sustainability } from '@carbon/pictograms-react';
 import SectionHeader, { type SectionProps } from './SectionHeader';
-import { BODY, CARD, H3, ICON_BADGE } from './ui';
+import { BIG_ICON, BODY, CARD, H3 } from './ui';
 
 type Priority = { icon: ReactNode; title: string; body: string[] };
 
 const PRIORITIES: Priority[] = [
   {
-    icon: <SunIcon />,
+    icon: <SolarPanel />,
     title: 'Maximising renewable energy',
     body: [
       'Data centres require significant electricity to operate.',
@@ -16,7 +16,7 @@ const PRIORITIES: Priority[] = [
     ],
   },
   {
-    icon: <CoolingIcon />,
+    icon: <Snowflake />,
     title: 'Advanced liquid-to-chip cooling',
     body: [
       'Powerful computer systems generate heat and need effective cooling to operate reliably.',
@@ -25,7 +25,7 @@ const PRIORITIES: Priority[] = [
     ],
   },
   {
-    icon: <DropletIcon />,
+    icon: <Raindrop />,
     title: 'Responsible water management',
     body: [
       'Water is a valuable resource, and minimising water consumption is an important project objective.',
@@ -34,7 +34,7 @@ const PRIORITIES: Priority[] = [
     ],
   },
   {
-    icon: <CommunityIcon />,
+    icon: <Sustainability />,
     title: 'Minimising community impacts',
     body: [
       'The location of a data centre is as important as its design.',
@@ -44,7 +44,7 @@ const PRIORITIES: Priority[] = [
     ],
   },
   {
-    icon: <ShieldIcon />,
+    icon: <DataCenters />,
     title: 'Built to a high standard',
     body: [
       'Fortis Cerebrum One is being planned to incorporate high standards of engineering, operational reliability, safety and security.',
@@ -71,14 +71,14 @@ export default function ResponsibleDesign({ reveal }: SectionProps) {
       <h3 className={`mt-12 ${H3} ${reveal('delay-300')}`}>OUR DESIGN PRIORITIES</h3>
       <ol className={`mt-4 grid grid-cols-1 gap-4 text-left md:grid-cols-2 lg:grid-cols-6 ${reveal('delay-300')}`}>
         {PRIORITIES.map((p, i) => (
-          <li key={p.title} className={`${CARD} p-6 ${i >= 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-            <div className="flex items-center gap-3">
-              <span className={`${ICON_BADGE} h-11 w-11`}>{p.icon}</span>
-              <span className="text-3xl font-light text-brand-accent/70" aria-hidden="true">
+          <li key={p.title} className={`${CARD} group p-6 ${i >= 3 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
+            <div className="flex items-start justify-between gap-3">
+              <span className={BIG_ICON}>{p.icon}</span>
+              <span className="text-4xl font-light text-brand-accent/50" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
             </div>
-            <h4 className="mt-4 text-base tracking-wide text-white">{p.title}</h4>
+            <h4 className="mt-5 text-lg tracking-wide text-white">{p.title}</h4>
             {p.body.map((para) => (
               <p key={para} className="mt-3 text-sm leading-relaxed text-white/75">
                 {para}

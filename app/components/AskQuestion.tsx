@@ -1,29 +1,28 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { FAQS, FAQ_TOPICS, faqById } from '../content/faq';
 import Turnstile from './Turnstile';
+import useAssistant, { POPULAR } from './useAssistant';
 import { BUTTON_PRIMARY, CARD, INPUT } from './ui';
 
-type Message = { role: 'user' | 'assistant'; content: string };
-
 const MAX_LENGTH = 600;
-const SUGGESTIONS = [
-  'Why was Stapylton chosen?',
-  'How much water will the data centre use?',
-  'What is liquid-to-chip cooling?',
-  'When could construction start?',
-  'How will noise and traffic be managed?',
-];
+
+function Chip({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="cursor-pointer rounded-full border border-brand-accent/40 px-4 py-2 text-left text-xs text-white/85 transition-colors hover:border-brand-accent hover:bg-brand-accent/15"
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function AskQuestion({ className = '' }: { className?: string }) {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  // The first question needs a bot check; later ones use the session cookie set by the server
-  const [needsCheck, setNeedsCheck] = useState(true);
-  const [token, setToken] = useState<string | null>(null);
-  const [checkKey, setCheckKey] = useState(0);
+  const { messages, busy, error, draft, setDraft, ask, askFaq, ai } = useAssistant();
+  const [browsing, setBrowsing] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,90 +30,38 @@ export default function AskQuestion({ className = '' }: { className?: string }) 
     if (log) log.scrollTop = log.scrollHeight;
   }, [messages]);
 
-  const ask = async (question: string) => {
-    const text = question.trim();
-    if (!text || busy) return;
-    if (needsCheck && !token) {
-      setError('Please complete the check below so we know you are not a robot.');
-      return;
-    }
-
-    const history: Message[] = [...messages, { role: 'user', content: text }];
-    setMessages([...history, { role: 'assistant', content: '' }]);
-    setInput('');
-    setError('');
-    setBusy(true);
-
-    const showAnswer = (content: string) =>
-      setMessages((prev) => [...prev.slice(0, -1), { role: 'assistant', content }]);
-
-    try {
-      const res = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.filter((m) => m.content), turnstileToken: needsCheck ? token : undefined }),
-      });
-
-      if (!res.ok || !res.body) {
-        const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        setMessages(messages);
-        setInput(text);
-        if (res.status === 403) {
-          setNeedsCheck(true);
-          setError('Please complete the check below, then ask again.');
-        } else {
-          setError(data?.error ?? 'Something went wrong. Please try again.');
-        }
-        setToken(null);
-        setCheckKey((k) => k + 1);
-        return;
-      }
-
-      setNeedsCheck(false);
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let answer = '';
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        answer += decoder.decode(value, { stream: true });
-        showAnswer(answer);
-      }
-      if (!answer) showAnswer('Sorry, I could not answer that. Please try asking another way.');
-    } catch {
-      showAnswer('Sorry, the connection was interrupted. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    ask(input);
+    setBrowsing(false);
+    ask(draft);
   };
+
+  const pick = (id: string) => {
+    setBrowsing(false);
+    askFaq(id);
+  };
+
+  const lastIndex = messages.length - 1;
 
   return (
     <div className={`${CARD} flex flex-col text-left hover:border-brand-accent/40 ${className}`}>
-      <div ref={logRef} className="max-h-[55vh] min-h-64 space-y-4 overflow-y-auto p-5 md:p-6" aria-live="polite">
-        {messages.length === 0 ? (
+      <div ref={logRef} className="max-h-[60vh] min-h-64 space-y-4 overflow-y-auto p-5 md:p-6" aria-live="polite">
+        {messages.length === 0 && (
           <div>
-            <p className="text-sm text-white/70">Try one of these, or ask your own question:</p>
+            <p className="text-sm text-white/70">Popular questions, or type your own below:</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => (needsCheck && !token ? setInput(s) : ask(s))}
-                  className="cursor-pointer rounded-full border border-brand-accent/40 px-4 py-2 text-xs text-white/85 transition-colors hover:border-brand-accent hover:bg-brand-accent/15"
-                >
-                  {s}
-                </button>
+              {POPULAR.map((id) => (
+                <Chip key={id} onClick={() => pick(id)}>
+                  {faqById(id)?.question}
+                </Chip>
               ))}
             </div>
           </div>
-        ) : (
-          messages.map((m, i) => (
-            <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
+        )}
+
+        {messages.map((m, i) => (
+          <div key={i}>
+            <div className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
               <p
                 className={`max-w-[85%] whitespace-pre-wrap px-4 py-3 text-sm leading-relaxed ${
                   m.role === 'user' ? 'bg-brand-accent text-white' : 'border border-brand-accent/30 bg-black/50 text-white/90'
@@ -123,7 +70,28 @@ export default function AskQuestion({ className = '' }: { className?: string }) 
                 {m.content || <span className="inline-block animate-pulse text-brand-accent-light">Thinking…</span>}
               </p>
             </div>
-          ))
+            {/* Follow-up suggestions under the latest answer */}
+            {i === lastIndex && m.role === 'assistant' && m.related && !busy && (
+              <div className="mt-3">
+                <p className="text-xs text-white/55">Related questions:</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {m.related.map((id) => (
+                    <Chip key={id} onClick={() => pick(id)}>
+                      {faqById(id)?.question}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+
+        {busy && !ai.enabled && (
+          <div className="flex justify-start">
+            <p className="border border-brand-accent/30 bg-black/50 px-4 py-3 text-sm text-brand-accent-light">
+              <span className="inline-block animate-pulse">Thinking…</span>
+            </p>
+          </div>
         )}
       </div>
 
@@ -132,26 +100,69 @@ export default function AskQuestion({ className = '' }: { className?: string }) 
           <label htmlFor="ask-input" className="sr-only">Your question</label>
           <input
             id="ask-input"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
             maxLength={MAX_LENGTH}
             placeholder="Ask a question about Fortis Cerebrum One"
             autoComplete="off"
             className={`${INPUT} sm:flex-1`}
           />
-          <button type="submit" disabled={busy || !input.trim()} className={BUTTON_PRIMARY}>
+          <button type="submit" disabled={busy || !draft.trim()} className={BUTTON_PRIMARY}>
             {busy ? 'ANSWERING…' : 'ASK'}
           </button>
         </div>
-        {needsCheck && <Turnstile resetKey={checkKey} onToken={setToken} />}
+
+        {ai.enabled && ai.needsCheck && <Turnstile resetKey={ai.checkKey} onToken={ai.onToken} />}
+        {ai.checking && (
+          <p role="status" className="text-sm text-brand-accent-light">
+            Checking you&apos;re not a robot. Your question will be sent automatically…
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-sm text-red-200">
             {error}
           </p>
         )}
+
+        {/* Browse every prepared question, grouped by topic */}
+        <div>
+          <button
+            type="button"
+            onClick={() => setBrowsing((b) => !b)}
+            aria-expanded={browsing}
+            className="cursor-pointer text-xs tracking-widest text-brand-accent-light hover:text-white"
+          >
+            {browsing ? '− HIDE ALL QUESTIONS' : '+ BROWSE ALL QUESTIONS'}
+          </button>
+          {browsing && (
+            <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {FAQ_TOPICS.map((topic) => (
+                <div key={topic}>
+                  <p className="text-xs tracking-widest text-white/55">{topic.toUpperCase()}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {FAQS.filter((f) => f.topic === topic).map((f) => (
+                      <li key={f.id}>
+                        <button
+                          type="button"
+                          onClick={() => pick(f.id)}
+                          className="cursor-pointer text-left text-sm text-white/85 hover:text-brand-accent-light"
+                        >
+                          {f.question}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <p className="text-xs leading-relaxed text-white/50">
-          Answers are generated by AI from published project information and may not be complete. Please don&apos;t
-          share personal details here. For formal feedback, use Have your say.
+          {ai.enabled
+            ? 'Answers are generated by AI from published project information and may not be complete. '
+            : 'Answers are based on published project information and general information about data centres. '}
+          Please don&apos;t share personal details here. For formal feedback, use Have your say.
         </p>
       </form>
     </div>

@@ -172,3 +172,25 @@ export const RoadIcon = () => (
     <path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2" />
   </svg>
 );
+
+export const ChatIcon = () => (
+  <svg {...iconProps}>
+    <path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" />
+    <path d="M17 9h3a2 2 0 012 2v6a2 2 0 01-2 2h-1v3l-4-3h-3a2 2 0 01-2-2v-1" />
+  </svg>
+);
+
+export const DocumentIcon = () => (
+  <svg {...iconProps}>
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+    <path d="M14 2v6h6M8 13h8M8 17h5" />
+  </svg>
+);
+
+export const CraneIcon = () => (
+  <svg {...iconProps}>
+    <path d="M6 22V3M2 22h8M6 3l15 4M6 7h15M17 7v5" />
+    <rect x="15" y="12" width="4" height="3" rx="0.5" />
+    <path d="M6 11l4-4M6 15l4-4" />
+  </svg>
+);

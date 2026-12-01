@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Cloudflare Turnstile bot check. Inside a <form> it adds a hidden "cf-turnstile-response" field.
 // Tokens are single-use: change `resetKey` after each submission to get a fresh one.
@@ -43,17 +43,23 @@ type Props = {
   className?: string;
 };
 
+// Cloudflare's published test site key (always passes), used only in development when no key is set
+const SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+  (process.env.NODE_ENV === 'development' ? '1x00000000000000000000AA' : undefined);
+
 export default function Turnstile({ resetKey, onToken, className = '' }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
+  const [failed, setFailed] = useState(!SITE_KEY);
 
   useEffect(() => {
     onTokenRef.current = onToken;
   });
 
   useEffect(() => {
-    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    const siteKey = SITE_KEY;
     if (!siteKey) {
       console.error('Bot check is not configured: set NEXT_PUBLIC_TURNSTILE_SITE_KEY.');
       return;
@@ -71,7 +77,10 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
           'error-callback': () => onTokenRef.current?.(null),
         });
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
       if (widgetId.current) window.turnstile?.remove(widgetId.current);
@@ -92,5 +101,13 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
     }
   }, [resetKey]);
 
+  if (failed) {
+    return (
+      <p role="alert" className={`text-sm text-red-200 ${className}`}>
+        The security check could not load. Please refresh the page, or allow challenges.cloudflare.com if you use a
+        content blocker.
+      </p>
+    );
+  }
   return <div ref={ref} className={`min-h-16.5 ${className}`} />;
 }

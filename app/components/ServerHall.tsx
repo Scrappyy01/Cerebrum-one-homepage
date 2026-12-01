@@ -200,22 +200,27 @@ export default function ServerHall({ className = '' }: { className?: string }) {
     let last = performance.now();
     let time = 0;
     let travel = 0;
-    let transform = { scale: 1, ox: 0, oy: 0, dpr: 1 };
+    let transform = { scale: 1, ox: 0, oy: 0, dpr: 1, width: 0, height: 0 };
 
     const resize = () => {
       const { width, height } = wrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      const scale = Math.max(width / W, height / H);
-      transform = { scale, ox: (width - W * scale) / 2, oy: (height - H * scale) / 2, dpr };
+      // Cover the frame, but on tall narrow screens (phones) don't zoom in so far that the racks
+      // fall off the sides: cap the zoom and let the dark background fill above and below.
+      const scale = Math.min(Math.max(width / W, height / H), (width / W) * 2.4);
+      transform = { scale, ox: (width - W * scale) / 2, oy: (height - H * scale) / 2, dpr, width, height };
     };
 
     const render = () => {
       const l = look.current;
       l.x += (l.tx - l.x) * 0.06;
       l.y += (l.ty - l.y) * 0.06;
-      const { scale, ox, oy, dpr } = transform;
+      const { scale, ox, oy, dpr, width, height } = transform;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#060a12';
+      ctx.fillRect(0, 0, width, height);
       ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
       drawScene(ctx, time, travel, [BASE_VP[0] + l.x * LOOK_X, BASE_VP[1] + l.y * LOOK_Y]);
     };
