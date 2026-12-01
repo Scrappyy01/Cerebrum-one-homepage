@@ -4,9 +4,12 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 const HERO_IMAGES = [
-  { src: '/hero-renewables.jpg', alt: 'Renewable energy generation' },
   { src: '/hero-feel-good-technology.jpg', alt: 'People using technology' },
-  { src: '/hero-datacentre.png', alt: 'Cerebrum One data centre render' },
+  { src: '/hero-datacentre.webp', alt: 'Concept render of the Fortis Cerebrum One data centre campus entrance' },
+  { src: '/hero-data-hall.webp', alt: 'Data hall with rows of server cabinets' },
+  { src: '/hero-datacenter-hall.webp', alt: 'Wide view of a data hall with rows of server racks' },
+  { src: '/hero-data-hall-branded.webp', alt: 'Concept render of a Fortis Cerebrum One data hall with rows of server racks' },
+  { src: '/hero-plant-room.webp', alt: 'Concept render of the Fortis Cerebrum One cooling plant room' },
 ];
 
 const INTERVAL_MS = 5000;
@@ -28,11 +31,15 @@ export default function HeroCarousel() {
           alt={img.alt}
           fill
           priority={i === 0}
+          // Load the rest straight away (at low priority) so each slide is ready before it fades in
+          loading={i === 0 ? undefined : 'eager'}
+          fetchPriority={i === 0 ? undefined : 'low'}
           sizes="100vw"
           className={`object-cover transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
-      <div className="absolute inset-0 bg-black/50" />
+      {/* True black, so the overlay stays dark in the light theme too (`bg-black` is white there) */}
+      <div className="absolute inset-0 bg-[rgba(0,0,0,0.5)]" />
     </div>
   );
 }

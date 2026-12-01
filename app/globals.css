@@ -1,39 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --brand-accent: #49d0fd;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* `light:` variant: applies when the light theme is on (the toggle sets data-theme="light" on <html>) */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
-  --color-brand-bg: #1a1a1a;
-  --color-brand-accent: #49d0fd;
-  --color-brand-accent-light: #49d0fd;
+  /* Deep navy near-black: a blue-tinted base makes the brand blue glow instead of looking muddy on grey */
+  --color-brand-bg: #0a0f1a;
+  /* Brand blue: same hue as the "CEREBRUM" wordmark in logo-1.png, more saturated so it stands out */
+  --color-brand-accent: #1f8ae0;
+  /* Brighter tint of the brand blue for text, readable on the dark background */
+  --color-brand-accent-light: #5cb0ff;
+  /* Always white, in both themes: text and icons on brand-blue or gradient backgrounds */
+  --color-onaccent: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Text shadows for headings and text over imagery (used by SHADOW_* in components/ui.ts) */
+:root {
+  color-scheme: dark;
+  --text-shadow-lg: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9);
+  --text-shadow-glow: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9), 0 0 24px rgba(31,138,224,0.55);
+  --text-shadow-md: 0 0 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.9);
+}
+
+/* LIGHT THEME. The components were written for the dark site, using `text-white` for text and
+   `bg-black/…` for panels and overlays. In the light theme those two colours are swapped ("white"
+   becomes the dark ink and "black" becomes white), so the whole site turns light from here.
+   Anything that must stay truly white uses `onaccent`; anything that needs its own light look uses
+   the `light:` variant. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-brand-bg: #f3f6fb;
+  /* Navy of the "CEREBRUM" lettering in the logo, used for headings, icons and highlights */
+  --color-brand-accent-light: #0b2f6b;
+  --color-white: #0d1b2e;
+  --color-black: #ffffff;
+  --text-shadow-lg: 0 0 24px rgba(255,255,255,0.9), 0 2px 10px rgba(255,255,255,0.8);
+  --text-shadow-glow: 0 0 20px rgba(255,255,255,0.9), 0 0 24px rgba(31,138,224,0.2);
+  --text-shadow-md: 0 0 16px rgba(255,255,255,0.9);
+}
+
+/* "Dark island": photo and video blocks keep the dark theme's look in both themes (dark overlay,
+   white text), so imagery is never washed out by the light theme. Add `theme-dark` to the block. */
+.theme-dark {
+  color-scheme: dark;
+  --color-brand-accent-light: #5cb0ff;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --text-shadow-lg: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9);
+  --text-shadow-glow: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9), 0 0 24px rgba(31,138,224,0.55);
+  --text-shadow-md: 0 0 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.9);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-brand-bg);
+  color: var(--color-white);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 @keyframes bounce-arrow {
@@ -42,19 +77,72 @@ body {
 }
 .animate-bounce-arrow { animation: bounce-arrow 4s ease-in-out infinite; }
 
-@keyframes line-emerge-1 { from { opacity: 0; transform: scaleY(0); } to { opacity: 0.8; transform: scaleY(1); } }
-@keyframes line-emerge-2 { from { opacity: 0; transform: scaleY(0); } to { opacity: 0.9; transform: scaleY(1); } }
-@keyframes line-emerge-3 { from { opacity: 0; transform: scaleY(0); } to { opacity: 0.7; transform: scaleY(1); } }
-
-.animate-line-emerge-1 { animation: line-emerge-1 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards; }
-.animate-line-emerge-2 { animation: line-emerge-2 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards 0.15s; }
-.animate-line-emerge-3 { animation: line-emerge-3 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards 0.3s; }
-
-@keyframes subtle-pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.85; }
+/* Flow-diagram connectors: brand-blue dashes that travel along the line, like data moving */
+.data-flow-x,
+.data-flow-y {
+  animation: data-flow 1.2s linear infinite;
+  opacity: 0.9;
 }
+.data-flow-x {
+  background: repeating-linear-gradient(90deg, #1f8ae0 0 10px, transparent 10px 18px);
+  background-size: 18px 100%;
+}
+.data-flow-y {
+  background: repeating-linear-gradient(180deg, #1f8ae0 0 10px, transparent 10px 18px);
+  background-size: 100% 18px;
+  animation-name: data-flow-y;
+}
+@keyframes data-flow   { to { background-position: 18px 0; } }
+@keyframes data-flow-y { to { background-position: 0 18px; } }
+
 @keyframes text-glow {
-  0%, 100% { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 60px rgba(73,208,253,.3); }
-  50%      { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 80px rgba(73,208,253,.6); }
+  0%, 100% { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 60px rgba(31,138,224,.4); }
+  50%      { text-shadow: 0 0 30px rgba(0,0,0,.8), 0 0 80px rgba(31,138,224,.75); }
+}
+
+/* Hero brain icon: a band of blue light sweeps across the circuit lines, then rests.
+   The icon itself is the mask, so only the drawn lines light up. */
+.brain-shimmer {
+  -webkit-mask: url(/brain-icon.webp) center / contain no-repeat;
+  mask: url(/brain-icon.webp) center / contain no-repeat;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(92, 176, 255, 0.55) 44%,
+    rgba(31, 138, 224, 0.95) 50%,
+    rgba(92, 176, 255, 0.55) 56%,
+    transparent 64%
+  );
+  background-size: 300% 300%;
+  animation: brain-shimmer 10s ease-in-out infinite;
+}
+@keyframes brain-shimmer {
+  0%        { background-position: 100% 100%; }
+  45%, 100% { background-position: 0% 0%; }
+}
+
+/* Soft blue glow that breathes in time with the hero title */
+.brain-glow { animation: brain-glow 2s ease-in-out infinite; }
+@keyframes brain-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(31, 138, 224, 0.35)); }
+  50%      { filter: drop-shadow(0 0 18px rgba(31, 138, 224, 0.75)); }
+}
+
+/* Chat widget: suggested questions slide up and fade in */
+@keyframes teaser-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-teaser-in { animation: teaser-in 0.45s ease-out both; }
+.animate-teaser-in:nth-child(3) { animation-delay: 0.1s; }
+.animate-teaser-in:nth-child(4) { animation-delay: 0.2s; }
+
+/* Chat launcher: soft ring that radiates out to draw the eye */
+@keyframes launcher-pulse {
+  0%        { transform: scale(1);   opacity: 0.55; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-launcher-pulse {
+  background: #7857e1;
+  animation: launcher-pulse 2.5s ease-out infinite;
 }
