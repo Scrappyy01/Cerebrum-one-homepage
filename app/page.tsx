@@ -123,9 +123,8 @@ export default function Home() {
           <div className="relative z-10 mt-3 flex flex-col items-center">
             {/* Brain size: h-64 w-64 = 256px on mobile, md:h-104 md:w-104 = 416px from tablet up (keep `sizes` in step) */}
             <div className="relative -mb-6 h-64 w-64 md:-mb-20 md:h-104 md:w-104" aria-hidden="true">
-              {/* White brain on the dark theme, brand gradient on the light theme */}
-              <Image src="/brain-icon.webp" alt="" fill priority sizes="(min-width: 768px) 416px, 256px" className="brain-glow object-contain light:hidden" />
-              <span className="brain-solid brain-glow absolute inset-0 hidden light:block" />
+              {/* White brain with the blue shimmer, the same in both themes (the hero is always dark) */}
+              <Image src="/brain-icon.webp" alt="" fill priority sizes="(min-width: 768px) 416px, 256px" className="brain-glow object-contain" />
               <span className="brain-shimmer absolute inset-0" />
             </div>
             <h1
