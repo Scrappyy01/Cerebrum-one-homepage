@@ -105,7 +105,7 @@ export default function DigitalWorld({ reveal }: SectionProps) {
 
       {/* The cloud has a physical home: full-bleed band that breaks out of the content column to the screen edges */}
       <figure
-        className={`relative mt-12 mx-[calc(50%-50vw)] w-screen overflow-hidden border-y border-brand-accent/40 shadow-[0_0_40px_rgba(31,138,224,0.25)] ${reveal('delay-500')}`}
+        className={`theme-dark relative mt-12 mx-[calc(50%-50vw)] w-screen overflow-hidden border-y border-brand-accent/40 shadow-[0_0_40px_rgba(31,138,224,0.25)] ${reveal('delay-500')}`}
       >
         <DataHallVideo className="h-[70vh] min-h-120 w-full md:h-[75vh]" />
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/70 to-transparent pt-24 pb-8 text-left md:pb-12">

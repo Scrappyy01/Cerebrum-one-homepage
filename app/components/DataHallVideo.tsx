@@ -6,8 +6,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const SRC = '/video-data-hall.mp4';
-const POSTER = '/video-data-hall-poster.webp';
+// Bump ?v= whenever the file is replaced, so browsers don't keep playing a cached copy
+const SRC = '/video-data-hall.mp4?v=2';
+const POSTER = '/video-data-hall-poster.webp?v=2';
 
 export default function DataHallVideo({ className = '' }: { className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);

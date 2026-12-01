@@ -96,7 +96,7 @@ export default function Overview({ reveal }: SectionProps) {
       {/* Feature banner: concept render with the key message */}
       <figure
         ref={bannerRef}
-        className={`relative mt-8 min-h-136 overflow-hidden border border-brand-accent/40 text-left shadow-[0_0_50px_rgba(31,138,224,0.25)] md:min-h-120 ${reveal('delay-200')}`}
+        className={`theme-dark relative mt-8 min-h-136 overflow-hidden border border-brand-accent/40 text-left shadow-[0_0_50px_rgba(31,138,224,0.25)] md:min-h-120 ${reveal('delay-200')}`}
       >
         <Image
           src="/overview-masterplan.webp"

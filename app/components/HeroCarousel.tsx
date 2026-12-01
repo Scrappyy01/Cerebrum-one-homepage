@@ -7,7 +7,7 @@ const HERO_IMAGES = [
   { src: '/hero-feel-good-technology.jpg', alt: 'People using technology' },
   { src: '/hero-datacentre.webp', alt: 'Concept render of the Fortis Cerebrum One data centre campus entrance' },
   { src: '/hero-data-hall.webp', alt: 'Data hall with rows of server cabinets' },
-  { src: '/hero-campus-exterior.webp', alt: 'Concept render of the Fortis Cerebrum One data centre campus' },
+  { src: '/hero-datacenter-hall.webp', alt: 'Wide view of a data hall with rows of server racks' },
   { src: '/hero-data-hall-branded.webp', alt: 'Concept render of a Fortis Cerebrum One data hall with rows of server racks' },
   { src: '/hero-plant-room.webp', alt: 'Concept render of the Fortis Cerebrum One cooling plant room' },
 ];

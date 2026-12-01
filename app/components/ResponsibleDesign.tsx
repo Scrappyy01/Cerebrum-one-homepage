@@ -93,7 +93,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 function Detail({ p, index }: { p: Priority; index: number }) {
   return (
     <div className="animate-teaser-in overflow-hidden border border-brand-accent/50 bg-black/50 text-left shadow-[0_0_40px_rgba(31,138,224,0.2)] backdrop-blur-sm">
-      <div className="relative h-48 md:h-64">
+      <div className="theme-dark relative h-48 md:h-64">
         <Image
           src={p.image.src}
           alt={p.image.alt}
@@ -199,7 +199,7 @@ export default function ResponsibleDesign({ reveal }: SectionProps) {
 
       {/* Designed to work quietly in the background: full-width statement band */}
       <figure
-        className={`relative mt-16 mx-[calc(50%-50vw)] w-screen overflow-hidden border-y border-brand-accent/40 ${reveal('delay-500')}`}
+        className={`theme-dark relative mt-16 mx-[calc(50%-50vw)] w-screen overflow-hidden border-y border-brand-accent/40 ${reveal('delay-500')}`}
       >
         <Image
           src="/hero-datacentre.webp"

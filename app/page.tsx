@@ -98,16 +98,17 @@ export default function Home() {
             aria-current={activeSlide === i}
             className="group flex cursor-pointer items-center justify-end gap-3"
           >
+            {/* White on the dark theme, logo navy on the light theme */}
             <span
-              className={`text-xs tracking-widest transition-opacity duration-300 ${
-                activeSlide === i ? 'text-brand-accent-light opacity-100' : 'text-white opacity-0 group-hover:opacity-100'
+              className={`text-xs tracking-widest text-onaccent transition-opacity duration-300 light:text-[#0b2f6b] ${
+                activeSlide === i ? 'font-medium opacity-100' : 'opacity-0 group-hover:opacity-100'
               }`}
             >
               {s.label.toUpperCase()}
             </span>
             <span
-              className={`block h-3 w-3 rounded-full border border-brand-accent transition-all duration-300 ${
-                activeSlide === i ? 'scale-125 bg-brand-accent' : 'bg-transparent'
+              className={`block h-3 w-3 rounded-full border border-onaccent transition-all duration-300 light:border-[#0b2f6b] ${
+                activeSlide === i ? 'scale-125 bg-onaccent light:bg-[#0b2f6b]' : 'bg-transparent'
               }`}
             />
           </button>
