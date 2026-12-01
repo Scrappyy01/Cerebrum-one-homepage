@@ -15,7 +15,9 @@ import SectionHeader from './components/SectionHeader';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import { SECTIONS, type SectionId } from './content/site';
-import { SHADOW_LG, SHADOW_MD } from './components/ui';
+// The hero keeps the same look in both themes: white text with dark shadows over the darkened photo
+const HERO_SHADOW_LG = '0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9)';
+const HERO_SHADOW_MD = '0 0 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.9)';
 
 const goTo = (i: number) => document.getElementById(SECTIONS[i].id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -120,19 +122,21 @@ export default function Home() {
           <div className="relative z-10 mt-3 flex flex-col items-center">
             {/* Brain size: h-64 w-64 = 256px on mobile, md:h-104 md:w-104 = 416px from tablet up (keep `sizes` in step) */}
             <div className="relative -mb-6 h-64 w-64 md:-mb-20 md:h-104 md:w-104" aria-hidden="true">
-              <Image src="/brain-icon.webp" alt="" fill priority sizes="(min-width: 768px) 416px, 256px" className="brain-glow object-contain" />
+              {/* White brain on the dark theme, brand gradient on the light theme */}
+              <Image src="/brain-icon.webp" alt="" fill priority sizes="(min-width: 768px) 416px, 256px" className="brain-glow object-contain light:hidden" />
+              <span className="brain-solid brain-glow absolute inset-0 hidden light:block" />
               <span className="brain-shimmer absolute inset-0" />
             </div>
             <h1
-              className="text-4xl font-light tracking-[0.25em] sm:text-5xl md:text-7xl"
-              style={{ textShadow: SHADOW_LG, animation: 'text-glow 6s ease-in-out infinite' }}
+              className="text-4xl font-light tracking-[0.25em] text-onaccent sm:text-5xl md:text-7xl"
+              style={{ textShadow: HERO_SHADOW_LG, animation: 'text-glow 6s ease-in-out infinite' }}
             >
               FORTIS CEREBRUM ONE
             </h1>
-            <p className="mt-6 text-lg tracking-widest text-brand-accent-light md:text-2xl" style={{ textShadow: SHADOW_MD }}>
+            <p className="mt-6 text-lg tracking-widest text-[#5cb0ff] md:text-2xl" style={{ textShadow: HERO_SHADOW_MD }}>
               Powering our digital future
             </p>
-            <p className="mt-4 max-w-xl text-base text-white/90 md:text-lg" style={{ textShadow: SHADOW_MD }}>
+            <p className="mt-4 max-w-xl text-base text-onaccent/90 md:text-lg" style={{ textShadow: HERO_SHADOW_MD }}>
               A proposed next generation data centre at Stapylton, in the Northern Gold Coast.
             </p>
           </div>
@@ -140,7 +144,7 @@ export default function Home() {
           <button
             onClick={() => goTo(1)}
             aria-label="Scroll to next section"
-            className="animate-bounce-arrow absolute bottom-6 left-1/2 -translate-x-1/2 cursor-pointer text-brand-accent-light"
+            className="animate-bounce-arrow absolute bottom-6 left-1/2 -translate-x-1/2 cursor-pointer text-[#5cb0ff]"
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 9l6 6 6-6" />

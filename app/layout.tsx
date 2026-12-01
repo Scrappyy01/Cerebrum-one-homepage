@@ -30,15 +30,22 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before the page paints. Keep the key in step with THEME_KEY in components/ThemeToggle.tsx.
+const THEME_SCRIPT = `try{if(localStorage.getItem('fco-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: browser extensions such as Dark Reader add attributes to <html> before
-    // React loads. This only silences attribute differences on this one tag, not errors elsewhere.
+    // suppressHydrationWarning: the theme script below and browser extensions such as Dark Reader add
+    // attributes to <html> before React loads. This only silences attribute differences on this one tag.
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Apply the saved light/dark choice before the first paint, so the wrong theme never flashes */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -38,7 +38,8 @@ export default function HeroCarousel() {
           className={`object-cover transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
-      <div className="absolute inset-0 bg-black/50" />
+      {/* True black, so the overlay stays dark in the light theme too (`bg-black` is white there) */}
+      <div className="absolute inset-0 bg-[rgba(0,0,0,0.5)]" />
     </div>
   );
 }

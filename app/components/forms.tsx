@@ -86,7 +86,7 @@ export function TermsCheckbox({ name, id, children }: { name: string; id: string
 
 export function FormError({ message }: { message: string }) {
   return (
-    <p role="alert" className="border border-red-400/40 bg-red-950/40 px-4 py-3 text-sm text-red-200">
+    <p role="alert" className="border border-red-400/40 bg-red-950/40 px-4 py-3 text-sm text-red-200 light:border-red-300 light:bg-red-50 light:text-red-700">
       {message}
     </p>
   );

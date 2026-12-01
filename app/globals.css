@@ -9,6 +9,9 @@ html {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+/* `light:` variant: applies when the light theme is on (the toggle sets data-theme="light" on <html>) */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   /* Deep navy near-black: a blue-tinted base makes the brand blue glow instead of looking muddy on grey */
   --color-brand-bg: #0a0f1a;
@@ -16,6 +19,8 @@ html {
   --color-brand-accent: #1f8ae0;
   /* Brighter tint of the brand blue for text, readable on the dark background */
   --color-brand-accent-light: #5cb0ff;
+  /* Always white, in both themes: text and icons on brand-blue or gradient backgrounds */
+  --color-onaccent: #ffffff;
 }
 
 @theme inline {
@@ -23,10 +28,33 @@ html {
   --font-mono: var(--font-geist-mono);
 }
 
-/* The site is dark-only, so the body uses the brand background in every colour scheme */
+/* Text shadows for headings and text over imagery (used by SHADOW_* in components/ui.ts) */
+:root {
+  color-scheme: dark;
+  --text-shadow-lg: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9);
+  --text-shadow-glow: 0 0 30px rgba(0,0,0,0.8), 0 4px 15px rgba(0,0,0,0.9), 0 0 24px rgba(31,138,224,0.55);
+  --text-shadow-md: 0 0 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.9);
+}
+
+/* LIGHT THEME. The components were written for the dark site, using `text-white` for text and
+   `bg-black/…` for panels and overlays. In the light theme those two colours are swapped ("white"
+   becomes the dark ink and "black" becomes white), so the whole site turns light from here.
+   Anything that must stay truly white uses `onaccent`; anything that needs its own light look uses
+   the `light:` variant. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-brand-bg: #f3f6fb;
+  --color-brand-accent-light: #1668c2;
+  --color-white: #0d1b2e;
+  --color-black: #ffffff;
+  --text-shadow-lg: 0 0 24px rgba(255,255,255,0.9), 0 2px 10px rgba(255,255,255,0.8);
+  --text-shadow-glow: 0 0 20px rgba(255,255,255,0.9), 0 0 24px rgba(31,138,224,0.2);
+  --text-shadow-md: 0 0 16px rgba(255,255,255,0.9);
+}
+
 body {
-  background: #0a0f1a;
-  color: #ffffff;
+  background: var(--color-brand-bg);
+  color: var(--color-white);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
@@ -78,6 +106,23 @@ body {
 @keyframes brain-shimmer {
   0%        { background-position: 100% 100%; }
   45%, 100% { background-position: 0% 0%; }
+}
+
+/* Light theme hero brain: the white line art is drawn in the brand gradient, with a white shimmer */
+.brain-solid {
+  -webkit-mask: url(/brain-icon.webp) center / contain no-repeat;
+  mask: url(/brain-icon.webp) center / contain no-repeat;
+  background: linear-gradient(135deg, #1f8ae0, #7857e1);
+}
+[data-theme="light"] .brain-shimmer {
+  background-image: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.5) 44%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.5) 56%,
+    transparent 64%
+  );
 }
 
 /* Soft blue glow that breathes in time with the hero title */

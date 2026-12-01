@@ -24,7 +24,7 @@ function SendIcon() {
 function Avatar() {
   return (
     <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${GRADIENT}`} aria-hidden="true">
-      <BrainGlyph className="h-auto w-6 text-white" />
+      <BrainGlyph className="h-auto w-6 text-onaccent" />
     </span>
   );
 }
@@ -148,7 +148,7 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Fortis Cerebrum One project assistant"
-          className="fixed inset-0 z-50 flex flex-col overflow-hidden border-brand-accent/40 bg-[#0c1322] shadow-[0_12px_48px_rgba(0,0,0,0.6)] sm:inset-auto sm:right-6 sm:bottom-24 sm:h-[min(620px,calc(100vh-8rem))] sm:w-[380px] sm:rounded-2xl sm:border md:right-8 md:bottom-28"
+          className="fixed inset-0 z-50 flex flex-col overflow-hidden border-brand-accent/40 bg-[#0c1322] shadow-[0_12px_48px_rgba(0,0,0,0.6)] light:bg-[#ffffff] light:shadow-[0_12px_48px_rgba(13,27,46,0.18)] sm:inset-auto sm:right-6 sm:bottom-24 sm:h-[min(620px,calc(100vh-8rem))] sm:w-[380px] sm:rounded-2xl sm:border md:right-8 md:bottom-28"
         >
           {/* Header */}
           <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
@@ -215,7 +215,7 @@ export default function ChatWidget() {
               m.role === 'user' ? (
                 <div key={i} className="flex flex-col items-end">
                   <p className="text-xs text-white/50">You {m.time}</p>
-                  <p className="mt-1 max-w-[85%] rounded-xl rounded-tr-sm bg-white/90 px-3.5 py-2 text-sm text-[#0c1322]">{m.content}</p>
+                  <p className="mt-1 max-w-[85%] rounded-xl rounded-tr-sm bg-white/90 px-3.5 py-2 text-sm text-[#0c1322] light:bg-brand-accent light:text-onaccent">{m.content}</p>
                 </div>
               ) : (
                 <div key={i} className="flex gap-2.5">
@@ -251,11 +251,11 @@ export default function ChatWidget() {
           <form onSubmit={onSubmit} className={`${GRADIENT} p-3`}>
             {ai.enabled && ai.needsCheck && <Turnstile resetKey={ai.checkKey} onToken={ai.onToken} className="mb-2" />}
             {(error || ai.checking) && (
-              <p role="status" className="mb-2 text-xs text-white">
+              <p role="status" className="mb-2 text-xs text-onaccent">
                 {error || 'Checking you’re not a robot. Your question will be sent automatically…'}
               </p>
             )}
-            <div className="flex items-center gap-2 rounded-lg bg-white px-3">
+            <div className="flex items-center gap-2 rounded-lg bg-[#ffffff] px-3">
               <label htmlFor="widget-input" className="sr-only">Your question</label>
               <input
                 ref={inputRef}
@@ -265,7 +265,7 @@ export default function ChatWidget() {
                 maxLength={600}
                 placeholder="Hello! How can I help you?"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#0c1322] placeholder:text-black/45 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#0c1322] placeholder:text-[#0c1322]/45 focus:outline-none"
               />
               <button
                 type="submit"
@@ -276,7 +276,7 @@ export default function ChatWidget() {
                 <SendIcon />
               </button>
             </div>
-            <p className="mt-2 text-center text-[10px] text-white/80">
+            <p className="mt-2 text-center text-[10px] text-onaccent/85">
               {ai.enabled ? 'AI-generated answers from published project information.' : 'Answers from published project information.'}
             </p>
           </form>
@@ -289,7 +289,7 @@ export default function ChatWidget() {
         onClick={() => (open ? setOpen(false) : openWith())}
         aria-label={open ? 'Close the project assistant' : 'Open the project assistant'}
         aria-expanded={open}
-        className={`fixed right-5 bottom-5 z-50 h-14 w-14 cursor-pointer rounded-full ${GRADIENT} text-white shadow-[0_6px_20px_rgba(0,0,0,0.45),0_0_22px_rgba(120,87,225,0.55)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-8 md:bottom-8 md:h-16 md:w-16 ${
+        className={`fixed right-5 bottom-5 z-50 h-14 w-14 cursor-pointer rounded-full ${GRADIENT} text-onaccent shadow-[0_6px_20px_rgba(0,0,0,0.45),0_0_22px_rgba(120,87,225,0.55)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-8 md:bottom-8 md:h-16 md:w-16 ${
           open ? 'hidden sm:block' : ''
         }`}
       >
@@ -304,7 +304,7 @@ export default function ChatWidget() {
               className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${showBrain ? 'opacity-0' : 'opacity-100'}`}
               aria-hidden="true"
             >
-              <span className="rounded-md border-2 border-white px-1.5 py-0.5 text-base leading-tight font-bold md:text-lg">AI</span>
+              <span className="rounded-md border-2 border-onaccent px-1.5 py-0.5 text-base leading-tight font-bold md:text-lg">AI</span>
             </span>
             <span
               className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${showBrain ? 'opacity-100' : 'opacity-0'}`}
@@ -317,7 +317,7 @@ export default function ChatWidget() {
                 stroke="currentColor"
                 strokeWidth="2.2"
                 strokeLinejoin="round"
-                className="h-7 w-7 text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] md:h-8 md:w-8"
+                className="h-7 w-7 text-onaccent drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] md:h-8 md:w-8"
                 aria-hidden="true"
               >
                 <path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.6 0 2.1 1 4 2.6 5.4L5.5 20.5l4.3-2a9.6 9.6 0 002.2.2c4.7 0 8.5-3.4 8.5-7.6S16.7 3.5 12 3.5z" />

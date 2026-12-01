@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SECTIONS } from '../content/site';
+import ThemeToggle from './ThemeToggle';
 
 const LINKS = SECTIONS.filter((s) => s.id !== 'home');
 
@@ -21,7 +22,8 @@ export default function Navbar({ activeId }: { activeId?: string }) {
             height={256}
             priority
             sizes="(min-width: 768px) 86px, 69px"
-            className="h-16 w-auto md:h-20"
+            // Light theme: deepen the glowing colours so the brain doesn't look washed out on white
+            className="h-16 w-auto md:h-20 light:brightness-90 light:contrast-125 light:saturate-150"
           />
           <Image
             src="/logo-wordmark.webp"
@@ -30,10 +32,12 @@ export default function Navbar({ activeId }: { activeId?: string }) {
             height={300}
             priority
             sizes="(min-width: 768px) 152px, 114px"
-            className="h-9 w-auto md:h-12"
+            // Light theme: the wordmark's silver lettering is made for dark backgrounds, so darken it
+            className="h-9 w-auto md:h-12 light:brightness-[0.55] light:contrast-125 light:saturate-150"
           />
         </Link>
 
+        <div className="flex items-center gap-4 xl:gap-6">
         <div className="hidden items-center gap-5 text-[11px] tracking-wider xl:flex 2xl:gap-7 2xl:text-xs">
           {LINKS.map((l) => (
             <Link
@@ -49,8 +53,11 @@ export default function Navbar({ activeId }: { activeId?: string }) {
           ))}
         </div>
 
+        {/* Light / dark theme switch, top right */}
+        <ThemeToggle />
+
         <button
-          className="flex cursor-pointer flex-col gap-1.5 pl-3 xl:hidden"
+          className="flex cursor-pointer flex-col gap-1.5 pl-1 xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -59,6 +66,7 @@ export default function Navbar({ activeId }: { activeId?: string }) {
           <span className={`block h-0.5 w-6 bg-white transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
           <span className={`block h-0.5 w-6 bg-white transition-all duration-300 ${open ? '-translate-y-2 -rotate-45' : ''}`} />
         </button>
+        </div>
       </div>
 
       {open && (

@@ -70,7 +70,8 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
         if (cancelled || !ref.current) return;
         widgetId.current = api.render(ref.current, {
           sitekey: siteKey,
-          theme: 'dark',
+          // Match the site's current theme
+          theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
           size: 'flexible',
           callback: (token: string) => onTokenRef.current?.(token),
           'expired-callback': () => onTokenRef.current?.(null),
@@ -103,7 +104,7 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
 
   if (failed) {
     return (
-      <p role="alert" className={`text-sm text-red-200 ${className}`}>
+      <p role="alert" className={`text-sm text-red-200 light:text-red-700 ${className}`}>
         The security check could not load. Please refresh the page, or allow challenges.cloudflare.com if you use a
         content blocker.
       </p>

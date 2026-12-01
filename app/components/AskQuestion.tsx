@@ -64,7 +64,7 @@ export default function AskQuestion({ className = '' }: { className?: string }) 
             <div className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
               <p
                 className={`max-w-[85%] whitespace-pre-wrap px-4 py-3 text-sm leading-relaxed ${
-                  m.role === 'user' ? 'bg-brand-accent text-white' : 'border border-brand-accent/30 bg-black/50 text-white/90'
+                  m.role === 'user' ? 'bg-brand-accent text-onaccent' : 'border border-brand-accent/30 bg-black/50 text-white/90'
                 }`}
               >
                 {m.content || <span className="inline-block animate-pulse text-brand-accent-light">Thinking…</span>}
@@ -119,7 +119,7 @@ export default function AskQuestion({ className = '' }: { className?: string }) 
           </p>
         )}
         {error && (
-          <p role="alert" className="text-sm text-red-200">
+          <p role="alert" className="text-sm text-red-200 light:text-red-700">
             {error}
           </p>
         )}

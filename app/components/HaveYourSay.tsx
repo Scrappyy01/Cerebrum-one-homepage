@@ -30,7 +30,7 @@ function Progress({ step }: { step: Step }) {
         <li key={s.id} className="flex items-center gap-2 sm:gap-3" aria-current={i === current ? 'step' : undefined}>
           <span
             className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] ${
-              i <= current ? 'border-brand-accent bg-brand-accent text-white' : 'border-white/30 text-white/50'
+              i <= current ? 'border-brand-accent bg-brand-accent text-onaccent' : 'border-white/30 text-white/50'
             }`}
           >
             {i + 1}

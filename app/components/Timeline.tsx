@@ -69,7 +69,7 @@ function Node({ m, index, inView, small = false }: { m: Milestone; index: number
         small ? 'h-9 w-9 [&>svg]:h-4.5 [&>svg]:w-4.5' : 'h-12 w-12'
       } ${
         m.target
-          ? 'border-brand-accent bg-brand-accent text-white shadow-[0_0_18px_rgba(31,138,224,0.85)]'
+          ? 'border-brand-accent bg-brand-accent text-onaccent shadow-[0_0_18px_rgba(31,138,224,0.85)] light:shadow-[0_0_18px_rgba(31,138,224,0.6)]'
           : 'border-brand-accent bg-brand-bg text-brand-accent-light shadow-[0_0_12px_rgba(31,138,224,0.5)]'
       } ${inView ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}
       style={{ transitionDelay: inView ? `${200 + index * 180}ms` : '0ms' }}
@@ -88,7 +88,7 @@ function Card({ m }: { m: Milestone }) {
       <div className="flex flex-wrap items-center gap-2 lg:justify-center">
         <p className="text-xs tracking-widest text-brand-accent-light">{m.when.toUpperCase()}</p>
         {m.target && (
-          <span className="rounded-full bg-brand-accent px-2 py-0.5 text-[10px] tracking-widest text-white">TARGET</span>
+          <span className="rounded-full bg-brand-accent px-2 py-0.5 text-[10px] tracking-widest text-onaccent">TARGET</span>
         )}
       </div>
       <h3 className="mt-1.5 text-base font-light text-white">{m.title}</h3>
