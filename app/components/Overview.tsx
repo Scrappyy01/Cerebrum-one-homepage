@@ -19,10 +19,19 @@ import SectionHeader, { type SectionProps } from './SectionHeader';
 import useInView from './useInView';
 import { BIG_ICON, BODY, CARD, H3, ICON_BADGE } from './ui';
 
-type Stat = { value: number; format?: (n: number) => string; prefix?: string; suffix?: string; label: string; text?: string };
+type Stat = {
+  value: number;
+  format?: (n: number) => string;
+  prefix?: string;
+  suffix?: string;
+  /** Show the suffix as a smaller unit (e.g. MW) so the figure stays on one line */
+  unit?: boolean;
+  label: string;
+  text?: string;
+};
 
 const STATS: Stat[] = [
-  { value: 1000, format: (n) => n.toLocaleString('en-AU'), suffix: ' MW', label: '(1GW) of critical compute infrastructure' },
+  { value: 1000, format: (n) => n.toLocaleString('en-AU'), suffix: 'MW', unit: true, label: '(1GW) of critical compute infrastructure' },
   { value: 2031, format: (n) => String(n), label: 'target start of operations' },
   { value: 24, suffix: '/7', label: 'always-on infrastructure, operating around the clock' },
   { value: 0, text: 'Stapylton', label: "within the northern Gold Coast's industrial and logistics corridor" },
@@ -71,7 +80,7 @@ function CountUp({ stat, start }: { stat: Stat; start: boolean }) {
     <span className="tabular-nums">
       {stat.prefix}
       {shown}
-      {stat.suffix}
+      {stat.unit ? <span className="ml-2 text-[0.45em] tracking-wide">{stat.suffix}</span> : stat.suffix}
     </span>
   );
 }
@@ -90,11 +99,12 @@ export default function Overview({ reveal }: SectionProps) {
         className={`relative mt-8 min-h-136 overflow-hidden border border-brand-accent/40 text-left shadow-[0_0_50px_rgba(31,138,224,0.25)] md:min-h-120 ${reveal('delay-200')}`}
       >
         <Image
-          src="/hero-campus-exterior.webp"
-          alt="Concept render of the proposed Fortis Cerebrum One data centre campus"
+          src="/overview-masterplan.webp"
+          alt="Concept masterplan render: aerial view of the proposed data centre campus at sunset"
           fill
           sizes="(min-width: 1152px) 1152px, 100vw"
-          className={`object-cover transition-transform duration-6000 ease-out ${bannerInView ? 'scale-100' : 'scale-110'}`}
+          // Portrait image in a landscape banner: show the band with the buildings and the sunset sky
+          className={`object-cover object-[50%_42%] transition-transform duration-6000 ease-out ${bannerInView ? 'scale-100' : 'scale-110'}`}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 to-black/20 md:bg-linear-to-r md:from-black/90 md:via-black/65 md:to-transparent" />
         <figcaption className="relative flex min-h-136 flex-col justify-end p-6 md:min-h-120 md:w-3/5 md:justify-center md:p-12">
@@ -123,16 +133,28 @@ export default function Overview({ reveal }: SectionProps) {
       </figure>
 
       {/* Key figures that count up as they come into view */}
-      <dl ref={statsRef} className={`mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4 ${reveal('delay-300')}`}>
+      {/* Larger and more prominent than the icon tiles below, so the key figures lead the section */}
+      <dl ref={statsRef} className={`mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 ${reveal('delay-300')}`}>
         {STATS.map((s) => (
-          <div key={s.label} className={`${CARD} relative overflow-hidden p-5 text-left`}>
-            <span className="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-brand-accent to-transparent" aria-hidden="true" />
+          <div
+            key={s.label}
+            className="group relative flex min-h-44 flex-col justify-between overflow-hidden border border-brand-accent/70 bg-linear-to-br from-brand-accent/25 via-brand-accent/10 to-black/40 p-6 text-left shadow-[0_0_30px_rgba(31,138,224,0.25)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent-light hover:shadow-[0_0_44px_rgba(31,138,224,0.5)] md:min-h-52 md:p-7"
+          >
+            <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-brand-accent-light via-brand-accent to-transparent" aria-hidden="true" />
+            <span
+              className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand-accent/30 blur-2xl transition-opacity duration-300 group-hover:opacity-100 md:opacity-70"
+              aria-hidden="true"
+            />
             <dt className="sr-only">{s.label}</dt>
-            <dd>
-              <span className="block text-3xl font-light text-white md:text-4xl">
+            <dd className="relative">
+              <span
+                className={`block bg-linear-to-br from-white to-brand-accent-light bg-clip-text leading-none font-light text-transparent ${
+                  s.text ? 'text-4xl md:text-[2.75rem]' : 'text-5xl md:text-6xl'
+                }`}
+              >
                 {s.text ?? <CountUp stat={s} start={statsInView} />}
               </span>
-              <span className="mt-2 block text-xs leading-snug text-brand-accent-light">{s.label}</span>
+              <span className="mt-4 block text-sm leading-snug text-white/85">{s.label}</span>
             </dd>
           </div>
         ))}
