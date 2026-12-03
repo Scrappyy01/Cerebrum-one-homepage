@@ -168,7 +168,7 @@ export default function ResponsibleDesign({ reveal }: SectionProps) {
                       : 'border-brand-accent/30 bg-black/40 hover:border-brand-accent/70 hover:bg-brand-accent/10'
                   }`}
                 >
-                  <span className={`text-2xl font-light tabular-nums transition-colors ${selected ? 'text-brand-accent-light' : 'text-white/35'}`}>
+                  <span className={`text-2xl font-light tabular-nums transition-colors ${selected ? 'text-brand-accent-light' : 'text-white/55'}`}>
                     {num(i)}
                   </span>
                   <span className="inline-flex shrink-0 text-brand-accent-light drop-shadow-[0_0_8px_rgba(31,138,224,0.5)] [&>svg]:h-9 [&>svg]:w-9">{p.icon}</span>

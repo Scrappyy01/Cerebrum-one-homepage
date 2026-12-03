@@ -52,21 +52,28 @@ const WHY_STAPYLTON = [
   { icon: <HomeFront />, title: 'Separated', text: 'Separation from established residential communities' },
 ];
 
-/** Counts up from zero to the value once `start` is true (shows the final value straight away for reduced motion) */
+/**
+ * Counts up to the value once `start` is true. The server HTML always holds the final value (for search
+ * engines, no-JavaScript visitors and screen readers); the browser winds it back just before counting up.
+ * With reduced motion the final value simply stays.
+ */
 // Years count up from a nearby value rather than from zero
 const startValue = (value: number) => (value > 1900 ? value - 12 : 0);
 
 function CountUp({ stat, start }: { stat: Stat; start: boolean }) {
-  const [n, setN] = useState(() => startValue(stat.value));
+  const [n, setN] = useState(stat.value);
   useEffect(() => {
-    if (!start) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const from = startValue(stat.value);
-    const duration = reduce ? 0 : 1600;
-    const t0 = performance.now();
     let frame = 0;
+    if (!start) {
+      // Not on screen yet: get ready to count up
+      frame = requestAnimationFrame(() => setN(from));
+      return () => cancelAnimationFrame(frame);
+    }
+    const t0 = performance.now();
     const step = (now: number) => {
-      const t = duration ? Math.min(1, (now - t0) / duration) : 1;
+      const t = Math.min(1, (now - t0) / 1600);
       const eased = 1 - (1 - t) ** 3;
       setN(Math.round(from + (stat.value - from) * eased));
       if (t < 1) frame = requestAnimationFrame(step);
@@ -75,12 +82,21 @@ function CountUp({ stat, start }: { stat: Stat; start: boolean }) {
     return () => cancelAnimationFrame(frame);
   }, [start, stat.value]);
 
-  const shown = stat.format ? stat.format(n) : String(n);
+  const format = (v: number) => (stat.format ? stat.format(v) : String(v));
+  const unit = stat.unit ? <span className="ml-2 text-[0.45em] tracking-wide">{stat.suffix}</span> : stat.suffix;
   return (
     <span className="tabular-nums">
-      {stat.prefix}
-      {shown}
-      {stat.unit ? <span className="ml-2 text-[0.45em] tracking-wide">{stat.suffix}</span> : stat.suffix}
+      {/* Screen readers get the final value once, not every step of the animation */}
+      <span aria-hidden="true">
+        {stat.prefix}
+        {format(n)}
+        {unit}
+      </span>
+      <span className="sr-only">
+        {stat.prefix}
+        {format(stat.value)}
+        {stat.suffix}
+      </span>
     </span>
   );
 }
@@ -127,7 +143,7 @@ export default function Overview({ reveal }: SectionProps) {
             technologies, services and innovations we rely on every day.
           </p>
         </figcaption>
-        <span className="absolute top-4 right-4 border border-white/30 bg-black/40 px-2.5 py-1 text-[10px] tracking-[0.2em] text-white/75 backdrop-blur-sm">
+        <span className="absolute top-4 right-4 border border-white/30 bg-black/40 px-2.5 py-1 text-xs tracking-[0.2em] text-white/75 backdrop-blur-sm">
           CONCEPT RENDER
         </span>
       </figure>
@@ -174,7 +190,7 @@ export default function Overview({ reveal }: SectionProps) {
             </li>
           ))}
         </ul>
-        <p className={`${BODY} mx-auto mt-5 max-w-3xl`}>
+        <p className={`${BODY} mx-auto mt-5 max-w-3xl text-left`}>
           From cloud computing and digital communications, to streaming, business applications and artificial
           intelligence, data centres are the invisible infrastructure behind our increasingly connected world.
         </p>
@@ -227,7 +243,7 @@ export default function Overview({ reveal }: SectionProps) {
               <li key={w.title} className={`${CARD} group p-5`}>
                 <span className={BIG_ICON}>{w.icon}</span>
                 <p className="mt-4 text-base font-medium text-white">{w.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-white/70">{w.text}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{w.text}</p>
               </li>
             ))}
           </ul>

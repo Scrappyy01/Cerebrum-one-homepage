@@ -11,6 +11,7 @@ import Timeline from './components/Timeline';
 import HaveYourSay from './components/HaveYourSay';
 import AskQuestion from './components/AskQuestion';
 import StayConnectedForm from './components/StayConnectedForm';
+import FormDisclosure from './components/FormDisclosure';
 import SectionHeader from './components/SectionHeader';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
@@ -100,11 +101,11 @@ export default function Home() {
           >
             {/* White on the dark theme, logo navy on the light theme */}
             <span
-              className={`text-xs tracking-widest text-onaccent transition-opacity duration-300 light:text-[#0b2f6b] ${
+              className={`text-xs uppercase tracking-widest text-onaccent transition-opacity duration-300 light:text-[#0b2f6b] ${
                 activeSlide === i ? 'font-medium opacity-100' : 'opacity-0 group-hover:opacity-100'
               }`}
             >
-              {s.label.toUpperCase()}
+              {s.label}
             </span>
             <span
               className={`block h-3 w-3 rounded-full border border-onaccent transition-all duration-300 light:border-[#0b2f6b] ${
@@ -170,10 +171,12 @@ export default function Home() {
 
         <section id="have-your-say" className={section}>
           <div className="w-full max-w-3xl text-center">
-            <SectionHeader title="Have your say" reveal={reveal('have-your-say')}>
+            <SectionHeader title="Have your say" reveal={reveal('have-your-say')} centered>
               <p>We would love to hear from you. Please complete the following survey.</p>
             </SectionHeader>
-            <HaveYourSay className={`mt-8 ${reveal('have-your-say')('delay-300')}`} />
+            <FormDisclosure sectionId="have-your-say" label="Have your say" className={`mt-8 ${reveal('have-your-say')('delay-300')}`}>
+              <HaveYourSay />
+            </FormDisclosure>
           </div>
         </section>
 
@@ -205,7 +208,9 @@ export default function Home() {
                 opportunities, planning milestones and other important project news.
               </p>
             </SectionHeader>
-            <StayConnectedForm className={`mt-8 ${reveal('stay-connected')('delay-300')}`} />
+            <FormDisclosure sectionId="stay-connected" label="Register for updates" className={`mt-8 ${reveal('stay-connected')('delay-300')}`}>
+              <StayConnectedForm />
+            </FormDisclosure>
           </div>
         </section>
       </main>

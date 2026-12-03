@@ -7,7 +7,7 @@ export default function AnswerSources({ sources, onNavigate }: { sources?: Sourc
   if (!sources || (!sources.cited.length && !sources.related.length)) return null;
   const list = sources.cited.length ? sources.cited : sources.related;
   return (
-    <div className="mt-2 text-xs text-white/60">
+    <div className="mt-2 text-xs text-white/75">
       <p>{sources.cited.length ? 'Sources:' : 'Related published information:'}</p>
       <ul className="mt-1 space-y-0.5">
         {list.map((s) => (
@@ -16,7 +16,7 @@ export default function AnswerSources({ sources, onNavigate }: { sources?: Sourc
               {sources.cited.length ? `[${s.n}] ` : ''}
               {s.label}
             </a>
-            {s.title && !s.label.includes(s.title) && <span className="text-white/45"> · {s.title}</span>}
+            {s.title && !s.label.includes(s.title) && <span className="text-white/75"> · {s.title}</span>}
           </li>
         ))}
       </ul>

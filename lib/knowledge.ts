@@ -33,6 +33,9 @@ export type KnowledgeEntry = {
   /** Older entry ids this entry replaces */
   supersedes: string[];
   retired: boolean;
+  /** Passage ids (prepared questions) or the official document a passage comes from */
+  docRefs?: string[];
+  retiredReason?: string;
 };
 
 export const KNOWLEDGE_META = collection.meta;

@@ -1,7 +1,7 @@
 'use client';
 
 import { registerForUpdates, type FormState } from '../actions/stay-connected';
-import { FormError, ParticipantFields, TermsCheckbox, useFormAction } from './forms';
+import { FormError, ParticipantFields, Spinner, TermsCheckbox, VALIDATION, useFormAction } from './forms';
 import Turnstile from './Turnstile';
 import { BUTTON_PRIMARY, CARD } from './ui';
 
@@ -19,7 +19,7 @@ export default function StayConnectedForm({ className = '' }: { className?: stri
   }
 
   return (
-    <form onSubmit={onSubmit} className={`${CARD} space-y-5 p-6 text-left md:p-8 ${className}`}>
+    <form onSubmit={onSubmit} {...VALIDATION} aria-busy={pending} className={`${CARD} space-y-5 p-6 text-left md:p-8 ${className}`}>
       <ParticipantFields idPrefix="sc" />
       <TermsCheckbox id="sc-consent" name="consent">
         I agree to receive project updates from Fortis Cerebrum One and accept the
@@ -27,6 +27,7 @@ export default function StayConnectedForm({ className = '' }: { className?: stri
       <Turnstile resetKey={state} />
       {state.status === 'error' && <FormError message={state.message} />}
       <button type="submit" disabled={pending} className={`${BUTTON_PRIMARY} w-full`}>
+        {pending && <Spinner />}
         {pending ? 'REGISTERING…' : 'REGISTER FOR UPDATES'}
       </button>
     </form>

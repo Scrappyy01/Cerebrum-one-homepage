@@ -78,7 +78,7 @@ export default function Footer() {
               <Image src="/logo-brain.webp" alt="" width={275} height={256} sizes="64px" className="h-16 w-auto" />
               <Image src="/logo-wordmark.webp" alt="Fortis Cerebrum One" width={948} height={300} sizes="130px" className="h-10 w-auto" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/75">
               A proposed next generation data centre at Stapylton, in the Northern Gold Coast.
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-white/45">© {COPYRIGHT_YEAR} Fortis Cerebrum One</p>
+          <p className="text-xs text-white/75">© {COPYRIGHT_YEAR} Fortis Cerebrum One</p>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ALL_ENTRIES, activeEntries, resolveEntry, retrieve } from '../lib/knowledge';
 import { FAQS, faqById, findFaq } from '../app/content/faq';
-import { POPULAR, TEASER_QUESTIONS, suggestedQuestion } from '../lib/assistant/suggested';
+import { POPULAR, suggestedQuestion } from '../lib/assistant/suggested';
 import { mapCitations } from '../lib/assistant/citations';
 import { SOURCES_MARKER, cleanCitations, splitAnswer } from '../lib/assistant/protocol';
 import { LIMITS, resetRateLimits, takeToken } from '../lib/assistant/rate-limit';
@@ -55,36 +55,71 @@ test('pending-approval wording is never in the published set', () => {
 });
 
 test('a superseding entry retires the one it replaces', () => {
-  assert.ok(PREVIEW.some((e) => e.id === 'water-v2'));
-  assert.ok(!PREVIEW.some((e) => e.id === 'water'), 'water v1 must drop out once water-v2 is servable');
-  assert.equal(resolveEntry('water', PREVIEW)?.id, 'water-v2');
-  assert.equal(resolveEntry('water', PUBLISHED)?.id, 'water');
+  const v1 = { ...ALL_ENTRIES.find((e) => e.id === 'water')! };
+  const v2 = { ...v1, id: 'water-new', version: 3, supersedes: ['water'] };
+  const set = activeEntries();
+  // Simulate the collection with a replacement entry
+  const withV2 = [...set.filter((e) => e.id !== 'water'), v2];
+  assert.equal(resolveEntry('water', withV2)?.id, 'water-new');
+  assert.equal(resolveEntry('water', set)?.id, 'water');
 });
 
-// --- Regression: "How much water will the data centre use?" returned a definition of a data centre ---
+// --- Official document: every served answer is verbatim document text ---
+
+const OFFICIAL = readFileSync(new URL('./fixtures/official-document.txt', import.meta.url), 'utf8')
+  .split('\n')
+  .map((l) => l.trim())
+  .filter(Boolean);
+
+test('every served answer is made only of paragraphs from the official document', () => {
+  for (const entries of [PUBLISHED, PREVIEW]) {
+    for (const e of entries) {
+      for (const block of e.text.split('\n\n')) {
+        for (const line of block.split('\n')) {
+          assert.ok(OFFICIAL.includes(line.trim()), `${e.id}: "${line.slice(0, 80)}…" is not in the official document`);
+        }
+      }
+    }
+  }
+});
+
+test('wording that is not in the official document is never served', () => {
+  const retired = ALL_ENTRIES.filter((e) => e.retired);
+  assert.ok(retired.some((e) => e.id === 'water-v2'));
+  for (const entries of [PUBLISHED, PREVIEW]) assert.ok(!entries.some((e) => e.retired));
+});
+
+// --- Regression: noise and water returned the same generic answer (the definition of a data centre) ---
 
 test('regression: the water question finds the water answer, not the data centre definition', () => {
-  for (const [name, entries, expected] of [
-    ['published', PUBLISHED, 'water'],
-    ['preview', PREVIEW, 'water-v2'],
-  ] as const) {
+  for (const entries of [PUBLISHED, PREVIEW]) {
     const [top] = retrieve(WATER_QUESTION, entries);
-    assert.equal(top?.entry.id, expected, `${name}: top entry`);
+    assert.equal(top?.entry.id, 'water');
     assert.notEqual(top?.entry.id, 'what-is-data-centre');
   }
   assert.equal(findFaq(WATER_QUESTION)?.id, 'water');
+  assert.match(findFaq(WATER_QUESTION)!.answer, /^Water is a valuable resource/);
+});
+
+test('regression: noise and water get different answers from the document', () => {
+  const noise = findFaq('Will the data centre be noisy?');
+  const water = findFaq(WATER_QUESTION);
+  assert.equal(noise?.id, 'noise');
+  assert.notEqual(noise?.answer, water?.answer);
+  assert.match(noise!.answer, /consider noise, traffic, visual amenity/);
+  assert.equal(suggestedQuestion('noise')?.faq.answer, noise?.answer);
 });
 
 test('regression: the water button sends the exact question and pins the water entry (both interfaces)', () => {
-  // "Ask a question" (POPULAR chips) and the floating assistant (POPULAR options and teaser) both call
+  // "Ask a question" (POPULAR chips) and the floating assistant (POPULAR options in the panel) both call
   // askFaq(id) -> suggestedQuestion(id)
-  assert.ok(POPULAR.includes('water') && TEASER_QUESTIONS.includes('water'));
+  assert.ok(POPULAR.slice(0, 4).includes('water'), 'water is offered in both the section and the assistant panel');
   const s = suggestedQuestion('water');
   assert.ok(s);
   assert.equal(s.question, WATER_QUESTION);
   assert.equal(s.faq.answer, faqById('water')?.answer);
   assert.match(s.faq.answer, /water/i);
-  assert.equal(retrieve(s.question, PREVIEW, { entryId: s.entryId })[0].entry.id, 'water-v2');
+  assert.equal(retrieve(s.question, PREVIEW, { entryId: s.entryId })[0].entry.id, 'water');
   assert.equal(retrieve(s.question, PUBLISHED, { entryId: s.entryId })[0].entry.id, 'water');
 });
 
@@ -93,14 +128,13 @@ test('both interfaces send suggested questions through askFaq', () => {
   const widget = readFileSync(new URL('../app/components/ChatWidget.tsx', import.meta.url), 'utf8');
   assert.match(ask, /POPULAR\.map\(\(id\) => \([\s\S]*?pick\(id\)/);
   assert.match(ask, /askFaq\(id\)/);
-  assert.match(widget, /TEASER_QUESTIONS\.map\(\(id\) => \([\s\S]*?askFaq\(id\)/);
   assert.match(widget, /POPULAR\.slice\(0, 4\)\.map\(\(id\) => \([\s\S]*?askFaq\(id\)/);
   const hook = readFileSync(new URL('../app/components/useAssistant.ts', import.meta.url), 'utf8');
   assert.match(hook, /const askFaq = \(id: string\) => \{[\s\S]*?suggestedQuestion\(id\)/);
 });
 
 test('every suggested and listed question retrieves its own answer', () => {
-  const ids = new Set([...POPULAR, ...TEASER_QUESTIONS, ...FAQS.map((f) => f.id), ...FAQS.flatMap((f) => f.related ?? [])]);
+  const ids = new Set([...POPULAR, ...FAQS.map((f) => f.id), ...FAQS.flatMap((f) => f.related ?? [])]);
   for (const id of ids) {
     const s = suggestedQuestion(id);
     assert.ok(s, `no suggested question for ${id}`);
@@ -148,7 +182,7 @@ test('citations map only to the excerpts the model was given', () => {
     payload.cited.map((s) => s.n),
     [1],
   );
-  assert.equal(payload.cited[0].id, 'water-v2');
+  assert.equal(payload.cited[0].id, 'water');
   assert.equal(payload.cited[0].url, '/#responsible-design');
   assert.equal(cleanCitations('Recirculates [1]. Investigating [1, 9]. Volumes [3].', payload), 'Recirculates [1]. Investigating [1]. Volumes.');
 });

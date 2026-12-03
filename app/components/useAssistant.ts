@@ -44,6 +44,8 @@ export default function useAssistant() {
   const [token, setToken] = useState<string | null>(null);
   const [checkKey, setCheckKey] = useState(0);
   const [checking, setChecking] = useState(false);
+  // The security check loads only once the visitor asks something, not with the page
+  const [started, setStarted] = useState(false);
   const [draft, setDraft] = useState('');
   const waiting = useRef<{ text: string; entryId?: string } | null>(null);
 
@@ -65,6 +67,7 @@ export default function useAssistant() {
   };
 
   const askAi = async (text: string, entryId?: string, freshToken: string | null = token) => {
+    setStarted(true);
     if (needsCheck && !freshToken) {
       waiting.current = { text, entryId };
       setDraft(text);
@@ -171,6 +174,6 @@ export default function useAssistant() {
     ask,
     askFaq,
     reset,
-    ai: { enabled: AI_ENABLED, needsCheck, checkKey, checking, onToken },
+    ai: { enabled: AI_ENABLED, needsCheck: needsCheck && started, checkKey, checking, onToken },
   };
 }

@@ -25,8 +25,8 @@ export const SHADOW_GLOW = 'var(--text-shadow-glow)';
 export const SHADOW_MD = 'var(--text-shadow-md)';
 
 export const INPUT =
-  'w-full border border-brand-accent/30 bg-black/40 px-4 py-3 text-sm text-white backdrop-blur-sm placeholder:text-white/45 focus:border-brand-accent focus:outline-none';
-export const LABEL = 'mb-1.5 block text-xs tracking-widest text-white/70';
+  'min-h-12 w-full border border-brand-accent/30 bg-black/40 px-4 py-3 text-base text-white backdrop-blur-sm placeholder:text-white/60 focus:border-brand-accent';
+export const LABEL = 'mb-1.5 block text-sm tracking-widest text-white/80';
 export const BUTTON =
   'cursor-pointer border border-brand-accent px-8 py-3 text-sm tracking-widest text-brand-accent-light transition-colors duration-300 hover:bg-brand-accent hover:text-onaccent disabled:cursor-wait disabled:opacity-60';
 export const BUTTON_PRIMARY =

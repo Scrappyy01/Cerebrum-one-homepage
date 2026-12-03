@@ -86,13 +86,13 @@ const ZOOM_BUTTON =
   'flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#0c1322]/85 text-lg text-white hover:bg-brand-accent';
 
 const SELECT =
-  'w-full cursor-pointer border border-brand-accent/30 bg-black/40 px-2.5 py-2 text-xs text-white focus:border-brand-accent focus:outline-none';
+  'w-full cursor-pointer border border-brand-accent/30 bg-black/40 min-h-11 px-2.5 py-2 text-sm text-white focus:border-brand-accent';
 
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
     <div className="border border-brand-accent/40 bg-brand-accent/10 px-3 py-3 text-left">
       <p className="text-2xl leading-none font-light text-white tabular-nums md:text-3xl">{value}</p>
-      <p className="mt-1.5 text-[11px] leading-snug text-white/70">{label}</p>
+      <p className="mt-1.5 text-xs leading-snug text-white/70">{label}</p>
     </div>
   );
 }
@@ -116,7 +116,7 @@ function Detail({ d, onClose }: { d: DataCentre; onClose: () => void }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- dataset images may be remote, any size */}
           <img src={d.image} alt={`${d.name}`} className="absolute inset-0 h-full w-full object-cover" />
           {d.imageIsRepresentative && (
-            <span className="absolute bottom-2 left-2 bg-black/70 px-2 py-0.5 text-[10px] tracking-wider text-white/85">
+            <span className="absolute bottom-2 left-2 bg-black/70 px-2 py-0.5 text-xs tracking-wider text-white/85">
               {isFortis ? 'CONCEPT RENDER' : 'REPRESENTATIVE IMAGE'}
             </span>
           )}
@@ -132,13 +132,13 @@ function Detail({ d, onClose }: { d: DataCentre; onClose: () => void }) {
       </button>
 
       <div className="flex-1 overflow-y-auto p-5">
-        {isFortis && <p className="text-[10px] tracking-[0.2em] text-[#5cb0ff]">THIS PROJECT</p>}
+        {isFortis && <p className="text-xs tracking-[0.2em] text-[#5cb0ff]">THIS PROJECT</p>}
         <h4 className={`text-lg leading-snug font-medium ${d.image ? '' : 'pr-8'}`}>{d.name}</h4>
         <p className="mt-1 text-sm text-white/70">
           {d.city}, {d.region} · {d.country}
         </p>
         <p className="mt-4 text-4xl font-light text-[#5cb0ff] tabular-nums">{formatMW(d.capacityMW)}</p>
-        <p className="text-[11px] text-white/55">Published capacity</p>
+        <p className="text-xs text-white/75">Published capacity</p>
 
         <div className="mt-4">
           <StatusBadge d={d} />
@@ -146,14 +146,14 @@ function Detail({ d, onClose }: { d: DataCentre; onClose: () => void }) {
 
         <dl className="mt-5 space-y-3 text-sm">
           <div>
-            <dt className="text-[11px] tracking-widest text-white/50">OPERATOR / DEVELOPER</dt>
-            <dd className="mt-0.5">{d.operator ?? <span className="text-white/60">To be confirmed</span>}</dd>
+            <dt className="text-xs tracking-widest text-white/75">OPERATOR / DEVELOPER</dt>
+            <dd className="mt-0.5">{d.operator ?? <span className="text-white/75">To be confirmed</span>}</dd>
           </div>
           <div>
-            <dt className="text-[11px] tracking-widest text-white/50">DESCRIPTION</dt>
+            <dt className="text-xs tracking-widest text-white/75">DESCRIPTION</dt>
             <dd className="mt-0.5 leading-relaxed text-white/85">
               {d.description ?? (
-                <span className="text-white/60">
+                <span className="text-white/75">
                   Hyperscale data centre campus with a published capacity of {formatMW(d.capacityMW)}. Project details to be
                   confirmed.
                 </span>
@@ -161,19 +161,19 @@ function Detail({ d, onClose }: { d: DataCentre; onClose: () => void }) {
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] tracking-widest text-white/50">EXPECTED COMPLETION</dt>
-            <dd className="mt-0.5">{d.expectedCompletion ?? <span className="text-white/60">Not published</span>}</dd>
+            <dt className="text-xs tracking-widest text-white/75">EXPECTED COMPLETION</dt>
+            <dd className="mt-0.5">{d.expectedCompletion ?? <span className="text-white/75">Not published</span>}</dd>
           </div>
           <div>
-            <dt className="text-[11px] tracking-widest text-white/50">COORDINATES</dt>
+            <dt className="text-xs tracking-widest text-white/75">COORDINATES</dt>
             <dd className="mt-0.5 tabular-nums">
               {d.latitude.toFixed(2)}, {d.longitude.toFixed(2)}
-              {d.coordinatesApproximate && <span className="block text-xs text-white/60">Approximate (town or suburb level)</span>}
+              {d.coordinatesApproximate && <span className="block text-xs text-white/75">Approximate (town or suburb level)</span>}
               {d.locationNeedsVerification && <span className="block text-xs text-amber-300">Map position requires verification</span>}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] tracking-widest text-white/50">SOURCES</dt>
+            <dt className="text-xs tracking-widest text-white/75">SOURCES</dt>
             <dd className="mt-0.5">
               {d.sources.length ? (
                 <ul className="space-y-1">
@@ -186,7 +186,7 @@ function Detail({ d, onClose }: { d: DataCentre; onClose: () => void }) {
                   ))}
                 </ul>
               ) : (
-                <span className="text-white/60">{isFortis ? 'See the project information on this website' : 'To be added after verification'}</span>
+                <span className="text-white/75">{isFortis ? 'See the project information on this website' : 'To be added after verification'}</span>
               )}
             </dd>
           </div>
@@ -736,14 +736,8 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
 
   return (
     <div className={`text-left ${className}`}>
-      {/* Dashboard */}
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-xs tracking-widest text-brand-accent-light">GLOBAL HYPERSCALE DATA CENTRES</p>
-          <p className="mt-1 text-sm text-white/70">1 GW and above, with a 500 MW+ extended set</p>
-        </div>
-        {filtersActive && <p className="text-xs text-white/60">Figures reflect the current search and filters</p>}
-      </div>
+      {/* Dashboard (the title and its button are in GlobeExplorer below) */}
+      {filtersActive && <p className="text-right text-sm text-white/75">Figures reflect the current search and filters</p>}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <Stat value={totals.projects} label="Qualifying projects" />
         <Stat value={formatMW(totals.capacity)} label="Total published capacity" />
@@ -753,7 +747,7 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
         <Stat value={totals.planning} label="Approved, planning or announced" />
       </div>
       {totals.unconfirmed > 0 && (
-        <p className="mt-2 text-xs text-white/55">
+        <p className="mt-2 text-xs text-white/75">
           {totals.unconfirmed} of {totals.projects} projects have a status still to be confirmed.
         </p>
       )}
@@ -768,7 +762,7 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, city or country"
-            className="w-full border border-brand-accent/30 bg-black/40 px-3 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-brand-accent focus:outline-none"
+            className="w-full border border-brand-accent/30 bg-black/40 px-3 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-brand-accent"
           />
           <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">
             <select aria-label="Country" value={filters.country} onChange={(e) => setFilter('country', e.target.value)} className={SELECT}>
@@ -806,7 +800,7 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
           )}
 
           <ul className="mt-4 max-h-80 space-y-1 overflow-y-auto pr-1" aria-label="Data centres">
-            {filtered.length === 0 && <li className="text-sm text-white/60">No data centres match.</li>}
+            {filtered.length === 0 && <li className="text-sm text-white/75">No data centres match.</li>}
             {[...filtered]
               .sort((a, b) => b.capacityMW - a.capacityMW)
               .map((d) => (
@@ -822,7 +816,7 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: STATUS_INFO[statusKey(d)].color }} aria-hidden="true" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-white">{d.name}</span>
-                      <span className="block truncate text-[11px] text-white/55">
+                      <span className="block truncate text-xs text-white/75">
                         {d.city}, {d.country}
                       </span>
                     </span>
@@ -908,11 +902,11 @@ export default function AustraliaGlobe({ className = '' }: { className?: string 
               Fortis Cerebrum One
             </li>
           </ul>
-          <p className="mt-2 text-center text-xs text-white/50">
+          <p className="mt-2 text-center text-sm text-white/75">
             Drag to rotate · +/− or Ctrl + scroll to zoom · click a pin for details. Lines from the Fortis
             site are illustrative only, not real network routes.
           </p>
-          <p className="mt-1 text-center text-[11px] text-white/45">{DATASET_META.status} {DATASET_META.coordinates}</p>
+          <p className="mt-1 text-center text-sm text-white/75">{DATASET_META.status} {DATASET_META.coordinates}</p>
         </div>
       </div>
     </div>

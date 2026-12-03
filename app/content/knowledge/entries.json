@@ -1,12 +1,12 @@
 {
   "meta": {
     "collection": "Fortis Cerebrum One: approved public project information",
-    "version": "2026-12-03.1",
+    "version": "2026-12-03.2",
     "updated": "2026-12-03",
     "rules": [
-      "Index only wording that is published on the website or explicitly approved for public release.",
+      "Answers use only verbatim text from the official document. Prepared questions point at the document passages that answer them (docRefs).",
       "Never index internal consultant reports, commercial documents, contact lists or resident submissions.",
-      "When approved wording changes, add a new entry with a higher version that lists the old id in \"supersedes\", or set \"retired\": true on the old entry."
+      "When the official document changes, update the passage text here and bump the version."
     ],
     "fields": {
       "status": "What the wording states: confirmed, proposed, target, under-assessment, or background (general information, not project-specific)",
@@ -14,17 +14,966 @@
       "qualifications": "Points the assistant must keep when it uses this entry",
       "source": "Public link or page section the assistant cites",
       "effectiveDate": "Date the wording took effect (YYYY-MM-DD)"
-    }
+    },
+    "officialDocument": "Fortis Cerebrum Website.docx (\"Draft website content\"), 1 Dec 2026. Every served answer is verbatim text from this document."
   },
   "entries": [
     {
+      "id": "hero",
+      "version": 2,
+      "title": "Home",
+      "questions": [
+        "What is being proposed at Stapylton?"
+      ],
+      "text": "A proposed next generation data centre at Stapylton, in the Northern Gold Coast.",
+      "qualifications": [],
+      "keywords": [
+        "proposed",
+        "next generation",
+        "stapylton"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Home",
+        "url": "/#home"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "site-overview",
+      "version": 2,
+      "title": "Overview",
+      "questions": [
+        "What is the Fortis Cerebrum One proposal?",
+        "Where is the proposed data centre?"
+      ],
+      "text": "Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically located within the northern Gold Coast's established industrial and logistics corridor.\n\nDesigned to support Australia’s growing digital economy, the project will provide 1GW of critical compute infrastructure to power the technologies, services and innovations we rely on every day.",
+      "qualifications": [],
+      "keywords": [
+        "johnstone road",
+        "stapylton",
+        "1gw",
+        "location",
+        "address",
+        "industrial",
+        "logistics corridor",
+        "size",
+        "capacity"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Overview",
+        "url": "/#overview"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-overview-services",
+      "version": 2,
+      "title": "Overview: the services data centres power",
+      "questions": [
+        "What services do data centres power?"
+      ],
+      "text": "From cloud computing and digital communications, to streaming, business applications and artificial intelligence, data centres are the invisible infrastructure behind our increasingly connected world.",
+      "qualifications": [],
+      "keywords": [
+        "cloud computing",
+        "streaming",
+        "business applications",
+        "artificial intelligence"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Overview",
+        "url": "/#overview"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-overview-aim",
+      "version": 2,
+      "title": "Overview: our aim",
+      "questions": [
+        "What does the project aim to deliver?"
+      ],
+      "text": "Fortis Cerebrum One aims to deliver this essential infrastructure through world-class design, advanced technology and a commitment to environmental responsibility and minimising impacts on surrounding communities.",
+      "qualifications": [],
+      "keywords": [
+        "aim",
+        "world-class design",
+        "environmental responsibility"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Overview",
+        "url": "/#overview"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-what-is-data-centre",
+      "version": 2,
+      "title": "Overview: what is a data centre",
+      "questions": [
+        "What does a data centre contain?"
+      ],
+      "text": "Data centres are purpose-built facilities that accommodate large numbers of computer servers, data storage systems and networking equipment.\n\nFortis Cerebrum One is being planned as a modern, efficient and responsibly designed data centre, incorporating advanced cooling technology, energy efficiency measures and a strong focus on minimising impacts on the surrounding environment and community.",
+      "qualifications": [],
+      "keywords": [
+        "servers",
+        "data storage",
+        "networking equipment",
+        "purpose-built"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Overview",
+        "url": "/#overview"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-why-stapylton",
+      "version": 2,
+      "title": "Why Stapylton?",
+      "questions": [
+        "Why is the site at Stapylton?"
+      ],
+      "text": "The proposed site has been identified for its potential to accommodate significant digital infrastructure within an established industrial area.\n\nThe location is embedded within City of Gold Coast’s Stapylton Industrial Area Expansion Investigation and offers proximity to major transport and infrastructure corridors, access to high-capacity electricity infrastructure and separation from established residential communities.\n\nLocating the facility in an appropriate industrial setting is a key part of the project's approach to reducing potential impacts on surrounding communities.",
+      "qualifications": [],
+      "keywords": [
+        "stapylton",
+        "site",
+        "industrial area",
+        "expansion investigation",
+        "transport",
+        "electricity infrastructure",
+        "residential"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Why Stapylton?",
+        "url": "/#overview"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-digital-world",
+      "version": 2,
+      "title": "Powering our digital world",
+      "questions": [
+        "How do we rely on data centres every day?"
+      ],
+      "text": "Every time we stream a movie, make a video call, use an app, do online banking, store photos in the cloud or use an online service, we rely on data centres.\n\nThey are the physical infrastructure behind the digital world safely storing, processing and transferring the enormous amounts of information that keep our homes, businesses and communities connected.\n\nAs our reliance on digital technology grows, so too does the need for secure, reliable and efficient data centre infrastructure.",
+      "qualifications": [],
+      "keywords": [
+        "stream",
+        "video call",
+        "online banking",
+        "cloud",
+        "digital technology"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Powering our digital world",
+        "url": "/#digital-world"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-why-need",
+      "version": 2,
+      "title": "Why do we need data centres?",
+      "questions": [
+        "What do data centres support?"
+      ],
+      "text": "Healthcare and essential services\nHospitals, emergency services, schools, governments and financial institutions increasingly rely on secure digital infrastructure to deliver important services.\n\nStreaming and entertainment\nWhen you watch a movie, listen to music or play an online game, data centres help deliver that content to your screen.\n\nCloud storage and everyday apps\nPhotos, documents, emails and online applications depend on data centres to store and access information when we need it.\n\nBusiness and the economy\nFrom small businesses to major industries, data centres support online transactions, communication, digital services and the systems that keep organisations operating.\n\nArtificial intelligence and emerging technologies\nAI, scientific research and advanced digital technologies require substantial computing capacity. Modern data centres provide the infrastructure needed to support these innovations.",
+      "qualifications": [],
+      "keywords": [
+        "healthcare",
+        "hospitals",
+        "entertainment",
+        "cloud storage",
+        "business",
+        "economy"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Why do we need data centres?",
+        "url": "/#digital-world"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-why-need-ai",
+      "version": 2,
+      "title": "Artificial intelligence and emerging technologies",
+      "questions": [
+        "How do data centres support AI and research?"
+      ],
+      "text": "AI, scientific research and advanced digital technologies require substantial computing capacity. Modern data centres provide the infrastructure needed to support these innovations.",
+      "qualifications": [],
+      "keywords": [
+        "ai",
+        "artificial intelligence",
+        "research",
+        "computing capacity"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Artificial intelligence and emerging technologies",
+        "url": "/#digital-world"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-why-more",
+      "version": 2,
+      "title": "Why do we need more data centres?",
+      "questions": [
+        "Why is demand for data centres growing in Australia?"
+      ],
+      "text": "Australia's digital economy is growing.\n\nMore people are using cloud-based services. Businesses are adopting increasingly sophisticated digital technologies. Artificial intelligence is creating new demand for high-performance computing.\n\nAll of this requires physical infrastructure.\n\nJust as our communities need reliable electricity, water and transport networks, our digital economy needs data centres to store, process and move information.\n\nDeveloping modern data centre infrastructure in Australia can also help strengthen our digital capability, support local industries and provide opportunities for businesses to access advanced computing services.",
+      "qualifications": [],
+      "keywords": [
+        "digital economy",
+        "growing",
+        "demand",
+        "local industries",
+        "businesses",
+        "jobs",
+        "opportunities"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: Why do we need more data centres?",
+        "url": "/#digital-world"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-cloud",
+      "version": 2,
+      "title": "The cloud has a physical home.",
+      "questions": [
+        "Where is the cloud?"
+      ],
+      "text": "We often talk about storing information \"in the cloud\", but the cloud isn't somewhere in the sky.\n\nIt's made up of physical facilities, filled with sophisticated technology, operating around the clock.\n\nFortis Cerebrum One is proposed to become part of this essential infrastructure to help provide the computing capacity Australia needs for the future.",
+      "qualifications": [],
+      "keywords": [
+        "cloud",
+        "physical facilities",
+        "around the clock"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "background",
+      "approval": "published",
+      "source": {
+        "label": "Website: The cloud has a physical home.",
+        "url": "/#digital-world"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-rd-intro",
+      "version": 2,
+      "title": "Responsible design",
+      "questions": [
+        "How is the project being designed responsibly?"
+      ],
+      "text": "The digital world depends on physical infrastructure. How that infrastructure is designed, powered, cooled and operated matters.\n\nFortis Cerebrum One is being planned with a focus on energy efficiency, responsible resource management and minimising impacts on surrounding communities.\n\nWe are determined to develop a high-performance data centre that incorporates modern technologies and responsible design principles from the outset.",
+      "qualifications": [],
+      "keywords": [
+        "energy efficiency",
+        "resource management",
+        "design principles"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Responsible design",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-renewable-energy",
+      "version": 2,
+      "title": "Maximising renewable energy",
+      "questions": [
+        "How will the project approach renewable energy and emissions?",
+        "Where will the power come from?"
+      ],
+      "text": "Data centres require significant electricity to operate.\n\nFortis Cerebrum One aims to maximise the use of renewable electricity and explore opportunities for energy procurement that supports Australia's transition to a lower-emissions energy system.\n\nEnergy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation.",
+      "qualifications": [],
+      "keywords": [
+        "renewable",
+        "electricity",
+        "energy",
+        "power",
+        "grid",
+        "emissions",
+        "procurement",
+        "bills"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Maximising renewable energy",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-cooling",
+      "version": 2,
+      "title": "Advanced liquid-to-chip cooling",
+      "questions": [
+        "How will the data centre be cooled?",
+        "How does the cooling technology work?"
+      ],
+      "text": "Powerful computer systems generate heat and need effective cooling to operate reliably.\n\nFortis Cerebrum One proposes to incorporate advanced liquid-to-chip cooling technology, which transfers heat directly away from high-performance computing components.\n\nThis technology can improve cooling efficiency and reduce reliance on conventional air-cooling systems, particularly for high-density computing.",
+      "qualifications": [],
+      "keywords": [
+        "cooling",
+        "liquid",
+        "chip",
+        "heat",
+        "air cooling"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Advanced liquid-to-chip cooling",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-water",
+      "version": 2,
+      "title": "Responsible water management",
+      "questions": [
+        "How will water be managed?",
+        "Will the data centre use a lot of water?"
+      ],
+      "text": "Water is a valuable resource, and minimising water consumption is an important project objective.\n\nThe proposed cooling approach will prioritise recirculation and non-consumptive water use, rather than relying on continuous consumption of fresh water for cooling.\n\nDetailed water management arrangements will be developed and assessed as part of the project’s design and approvals process.",
+      "qualifications": [],
+      "keywords": [
+        "water",
+        "recirculation",
+        "consumption",
+        "fresh water",
+        "non-consumptive",
+        "drinking",
+        "litres",
+        "drought"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "under-assessment",
+      "approval": "published",
+      "source": {
+        "label": "Website: Responsible water management",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-community-impacts",
+      "version": 2,
+      "title": "Minimising community impacts",
+      "questions": [
+        "How will impacts on the community be minimised?",
+        "What about noise, traffic and lighting?"
+      ],
+      "text": "The location of a data centre is as important as its design.\n\nFortis Cerebrum One is proposed within an established industrial corridor, away from established residential areas.\n\nThe project will consider noise, traffic, visual amenity, landscaping, lighting and construction activity as part of its design and environmental assessment.\n\nThe aim is to create a facility that performs an important function while minimising disruption to the surrounding community.",
+      "qualifications": [],
+      "keywords": [
+        "community",
+        "impacts",
+        "noise",
+        "noisy",
+        "loud",
+        "hear",
+        "night",
+        "traffic",
+        "trucks",
+        "lighting",
+        "visual amenity",
+        "landscaping",
+        "construction",
+        "residential",
+        "homes"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "under-assessment",
+      "approval": "published",
+      "source": {
+        "label": "Website: Minimising community impacts",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-standards",
+      "version": 2,
+      "title": "Built to a high standard",
+      "questions": [
+        "Will the data centre be built to a high standard?"
+      ],
+      "text": "Fortis Cerebrum One is being planned to incorporate high standards of engineering, operational reliability, safety and security.\n\nIts design will be informed by contemporary data centre technologies and relevant industry standards, with an emphasis on efficient operation, long-term performance and responsible site management.",
+      "qualifications": [],
+      "keywords": [
+        "standards",
+        "engineering",
+        "reliability",
+        "safety",
+        "security",
+        "safe",
+        "fire"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Built to a high standard",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-quietly",
+      "version": 2,
+      "title": "Designed to work quietly in the background.",
+      "questions": [
+        "How is the data centre meant to operate?"
+      ],
+      "text": "Most of us use cloud services every day without thinking about the physical infrastructure behind them.\n\nThat's how we want Fortis Cerebrum One to operate.\n\nProviding essential digital services, reliably and efficiently, while being thoughtfully located and designed to minimise its impact on the surrounding community.\n\nA facility that supports the digital world without unnecessarily intruding on the physical one.",
+      "qualifications": [],
+      "keywords": [
+        "quietly",
+        "background",
+        "reliably",
+        "efficiently"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "proposed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Designed to work quietly in the background.",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "design-commitment",
+      "version": 2,
+      "title": "Our commitment to the community",
+      "questions": [
+        "Will the project be assessed?",
+        "How will the community be engaged?"
+      ],
+      "text": "Fortis Cerebrum One will be subject to relevant planning and environmental assessment processes.\n\nThese processes will help identify potential impacts, inform the project's design and establish appropriate management measures.\n\nWe are committed to engaging with the community, listening to concerns and providing clear information as the proposal progresses.",
+      "qualifications": [],
+      "keywords": [
+        "assessment",
+        "environmental assessment",
+        "planning",
+        "engagement",
+        "consultation",
+        "environment",
+        "wildlife",
+        "vegetation"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "confirmed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Our commitment to the community",
+        "url": "/#responsible-design"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-timeline-intro",
+      "version": 2,
+      "title": "Project timeline",
+      "questions": [
+        "What stage is the project at?"
+      ],
+      "text": "Fortis Cerebrum One is in the early stages of planning and development.\n\nOver the coming years, the project will progress through community consultation, detailed technical studies, development assessment and, subject to approvals, construction and commissioning.\n\nWe are committed to keeping the community informed throughout this process and providing opportunities for questions and feedback.",
+      "qualifications": [],
+      "keywords": [
+        "early stages",
+        "planning",
+        "technical studies",
+        "informed",
+        "feedback"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "timeline-milestones",
+      "version": 2,
+      "title": "Project timeline: milestones",
+      "questions": [
+        "What are the project milestones?",
+        "When will the data centre open?",
+        "When is approval expected?"
+      ],
+      "text": "Early 2027 Community consultation\nEngage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.\n\nMid-2027 Development application\nLodge the proposed development application, supported by relevant technical, planning and environmental assessments.\n\n2027–2028 Development assessment\nThe relevant authorities assess the application, including consideration of potential environmental, infrastructure and community impacts.\n\nMid-2028 Target development approval\nSubject to the statutory assessment process, the project is targeting development approval by mid-2028.\n\n2028 onwards Construction\nSubject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence.\n\n2031 Target commissioning\nInitial commissioning and commencement of operations are targeted for 2031.",
+      "qualifications": [],
+      "keywords": [
+        "timeline",
+        "when",
+        "dates",
+        "2027",
+        "2028",
+        "2031",
+        "approval",
+        "construction",
+        "commissioning",
+        "operating",
+        "open"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-consultation",
+      "version": 2,
+      "title": "Early 2027: Community consultation",
+      "questions": [
+        "When is the community consultation?"
+      ],
+      "text": "Early 2027 Community consultation\nEngage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.",
+      "qualifications": [],
+      "keywords": [
+        "consultation",
+        "early 2027",
+        "stakeholders"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: Early 2027",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-da",
+      "version": 2,
+      "title": "Mid-2027: Development application",
+      "questions": [
+        "When will the development application be lodged?"
+      ],
+      "text": "Mid-2027 Development application\nLodge the proposed development application, supported by relevant technical, planning and environmental assessments.",
+      "qualifications": [],
+      "keywords": [
+        "development application",
+        "lodge",
+        "mid-2027"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: Mid-2027",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-assessment",
+      "version": 2,
+      "title": "2027–2028: Development assessment",
+      "questions": [
+        "Who assesses the development application?"
+      ],
+      "text": "2027–2028 Development assessment\nThe relevant authorities assess the application, including consideration of potential environmental, infrastructure and community impacts.",
+      "qualifications": [],
+      "keywords": [
+        "authorities",
+        "assess",
+        "assessment"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: 2027–2028",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-approval",
+      "version": 2,
+      "title": "Mid-2028: Target development approval",
+      "questions": [
+        "When is development approval targeted?"
+      ],
+      "text": "Mid-2028 Target development approval\nSubject to the statutory assessment process, the project is targeting development approval by mid-2028.",
+      "qualifications": [],
+      "keywords": [
+        "approval",
+        "approved",
+        "mid-2028",
+        "statutory"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: Mid-2028",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-construction",
+      "version": 2,
+      "title": "2028 onwards: Construction",
+      "questions": [
+        "When is construction expected to start?"
+      ],
+      "text": "2028 onwards Construction\nSubject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence.",
+      "qualifications": [],
+      "keywords": [
+        "construction",
+        "build",
+        "start",
+        "2028"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: 2028 onwards",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-ms-commissioning",
+      "version": 2,
+      "title": "2031: Target commissioning",
+      "questions": [
+        "When will operations start?"
+      ],
+      "text": "2031 Target commissioning\nInitial commissioning and commencement of operations are targeted for 2031.",
+      "qualifications": [],
+      "keywords": [
+        "commissioning",
+        "operations",
+        "2031",
+        "operating"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "target",
+      "approval": "published",
+      "source": {
+        "label": "Website: 2031",
+        "url": "/#timeline"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-hys",
+      "version": 2,
+      "title": "Have your say",
+      "questions": [
+        "How can I complete the survey?"
+      ],
+      "text": "We would love to hear from you. Please complete the following survey.",
+      "qualifications": [],
+      "keywords": [
+        "survey",
+        "have your say",
+        "feedback"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "confirmed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Have your say",
+        "url": "/#have-your-say"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
+      "id": "doc-stay",
+      "version": 2,
+      "title": "Stay connected",
+      "questions": [
+        "How do I register for updates?"
+      ],
+      "text": "We want to keep our community informed as Fortis Cerebrum One progresses.\n\nRegister below to receive updates about the proposed development, including community consultation opportunities, planning milestones and other important project news.",
+      "qualifications": [],
+      "keywords": [
+        "updates",
+        "register",
+        "news",
+        "milestones"
+      ],
+      "topic": null,
+      "related": [],
+      "faq": false,
+      "status": "confirmed",
+      "approval": "published",
+      "source": {
+        "label": "Website: Stay connected",
+        "url": "/#stay-connected"
+      },
+      "effectiveDate": "2026-12-01",
+      "supersedes": [],
+      "retired": false,
+      "docRefs": [
+        "Official document: Fortis Cerebrum Website (Draft website content)"
+      ]
+    },
+    {
       "id": "what-is-project",
-      "version": 1,
+      "version": 2,
       "title": "What is Fortis Cerebrum One?",
       "questions": [
         "What is Fortis Cerebrum One?"
       ],
-      "text": "Fortis Cerebrum One is a proposed next generation data centre at 50 Johnstone Road, Stapylton, in the northern Gold Coast.\n\nIt is designed to support Australia's growing digital economy and would provide 1GW of critical compute infrastructure for the technologies and services we rely on every day, from cloud computing and streaming to business applications and artificial intelligence.\n\nThe project is in the early stages of planning and has not yet been approved.",
+      "text": "Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically located within the northern Gold Coast's established industrial and logistics corridor.\n\nDesigned to support Australia’s growing digital economy, the project will provide 1GW of critical compute infrastructure to power the technologies, services and innovations we rely on every day.",
       "qualifications": [],
       "keywords": [
         "fortis",
@@ -46,21 +995,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Overview",
+        "url": "/#overview"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "site-overview"
+      ]
     },
     {
       "id": "how-big",
-      "version": 1,
+      "version": 2,
       "title": "How big will the data centre be?",
       "questions": [
         "How big will the data centre be?"
       ],
-      "text": "The project is planned to provide 1GW (one gigawatt) of critical compute infrastructure. That describes the capacity available to power the computing equipment inside the facility.\n\nDetailed information such as building sizes, heights and site layout will be developed through technical studies and the development application, and shared with the community as the proposal progresses.",
+      "text": "Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically located within the northern Gold Coast's established industrial and logistics corridor.\n\nDesigned to support Australia’s growing digital economy, the project will provide 1GW of critical compute infrastructure to power the technologies, services and innovations we rely on every day.",
       "qualifications": [],
       "keywords": [
         "big",
@@ -86,21 +1038,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Overview",
+        "url": "/#overview"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "site-overview"
+      ]
     },
     {
       "id": "approved",
-      "version": 1,
+      "version": 2,
       "title": "Has the project been approved?",
       "questions": [
         "Has the project been approved?"
       ],
-      "text": "No. Fortis Cerebrum One is a proposal in the early stages of planning. It will be subject to the relevant planning and environmental assessment processes.\n\nThe project is targeting development approval by mid-2028, subject to the statutory assessment process.",
+      "text": "Fortis Cerebrum One is in the early stages of planning and development.\n\nOver the coming years, the project will progress through community consultation, detailed technical studies, development assessment and, subject to approvals, construction and commissioning.\n\nWe are committed to keeping the community informed throughout this process and providing opportunities for questions and feedback.\n\nMid-2028 Target development approval\nSubject to the statutory assessment process, the project is targeting development approval by mid-2028.",
       "qualifications": [],
       "keywords": [
         "approved",
@@ -123,21 +1078,25 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-timeline-intro",
+        "doc-ms-approval"
+      ]
     },
     {
       "id": "what-is-data-centre",
-      "version": 1,
+      "version": 2,
       "title": "What is a data centre?",
       "questions": [
         "What is a data centre?"
       ],
-      "text": "A data centre is a purpose-built facility that houses large numbers of computer servers, data storage systems and networking equipment.\n\nData centres are the physical infrastructure behind the digital world. They store, process and transfer the information that keeps our homes, businesses and communities connected, operating around the clock.",
+      "text": "Data centres are purpose-built facilities that accommodate large numbers of computer servers, data storage systems and networking equipment.\n\nFortis Cerebrum One is being planned as a modern, efficient and responsibly designed data centre, incorporating advanced cooling technology, energy efficiency measures and a strong focus on minimising impacts on the surrounding environment and community.",
       "qualifications": [],
       "keywords": [
         "data centre",
@@ -159,21 +1118,24 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Overview",
+        "url": "/#overview"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-what-is-data-centre"
+      ]
     },
     {
       "id": "why-needed",
-      "version": 1,
+      "version": 2,
       "title": "Why do we need data centres?",
       "questions": [
         "Why do we need data centres?"
       ],
-      "text": "Every time we stream a movie, make a video call, use an app, bank online or store photos in the cloud, we rely on data centres.\n\nThey support:\n- healthcare and essential services, such as hospitals, emergency services, schools and government\n- streaming and entertainment\n- cloud storage and everyday apps\n- businesses and the economy\n- artificial intelligence, scientific research and emerging technologies.",
+      "text": "Every time we stream a movie, make a video call, use an app, do online banking, store photos in the cloud or use an online service, we rely on data centres.\n\nThey are the physical infrastructure behind the digital world safely storing, processing and transferring the enormous amounts of information that keep our homes, businesses and communities connected.\n\nAs our reliance on digital technology grows, so too does the need for secure, reliable and efficient data centre infrastructure.\n\nHealthcare and essential services\nHospitals, emergency services, schools, governments and financial institutions increasingly rely on secure digital infrastructure to deliver important services.\n\nStreaming and entertainment\nWhen you watch a movie, listen to music or play an online game, data centres help deliver that content to your screen.\n\nCloud storage and everyday apps\nPhotos, documents, emails and online applications depend on data centres to store and access information when we need it.\n\nBusiness and the economy\nFrom small businesses to major industries, data centres support online transactions, communication, digital services and the systems that keep organisations operating.\n\nArtificial intelligence and emerging technologies\nAI, scientific research and advanced digital technologies require substantial computing capacity. Modern data centres provide the infrastructure needed to support these innovations.",
       "qualifications": [],
       "keywords": [
         "why",
@@ -195,21 +1157,25 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Powering our digital world",
+        "url": "/#digital-world"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-digital-world",
+        "doc-why-need"
+      ]
     },
     {
       "id": "why-more",
-      "version": 1,
+      "version": 2,
       "title": "Why does Australia need more data centres?",
       "questions": [
         "Why does Australia need more data centres?"
       ],
-      "text": "Australia's digital economy is growing. More people are using cloud-based services, businesses are adopting more sophisticated digital technologies, and artificial intelligence is creating new demand for high-performance computing.\n\nAll of this requires physical infrastructure. Just as communities need reliable electricity, water and transport networks, the digital economy needs data centres. Building modern data centre infrastructure in Australia can also strengthen our digital capability, support local industries and give businesses access to advanced computing services.",
+      "text": "Australia's digital economy is growing.\n\nMore people are using cloud-based services. Businesses are adopting increasingly sophisticated digital technologies. Artificial intelligence is creating new demand for high-performance computing.\n\nAll of this requires physical infrastructure.\n\nJust as our communities need reliable electricity, water and transport networks, our digital economy needs data centres to store, process and move information.\n\nDeveloping modern data centre infrastructure in Australia can also help strengthen our digital capability, support local industries and provide opportunities for businesses to access advanced computing services.",
       "qualifications": [],
       "keywords": [
         "more",
@@ -231,21 +1197,24 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Why do we need more data centres?",
+        "url": "/#digital-world"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-why-more"
+      ]
     },
     {
       "id": "cloud",
-      "version": 1,
+      "version": 2,
       "title": "What does \"the cloud\" have to do with data centres?",
       "questions": [
         "What does \"the cloud\" have to do with data centres?"
       ],
-      "text": "We often talk about storing information \"in the cloud\", but the cloud is not somewhere in the sky. It is made up of physical data centres, filled with sophisticated technology and operating around the clock.\n\nWhen you save a photo to the cloud or use an online service, the information is stored and processed in data centres like the one proposed at Stapylton.",
+      "text": "We often talk about storing information \"in the cloud\", but the cloud isn't somewhere in the sky.\n\nIt's made up of physical facilities, filled with sophisticated technology, operating around the clock.\n\nFortis Cerebrum One is proposed to become part of this essential infrastructure to help provide the computing capacity Australia needs for the future.",
       "qualifications": [],
       "keywords": [
         "cloud",
@@ -266,21 +1235,24 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: The cloud has a physical home.",
+        "url": "/#digital-world"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-cloud"
+      ]
     },
     {
       "id": "inside",
-      "version": 1,
+      "version": 2,
       "title": "What happens inside a data centre?",
       "questions": [
         "What happens inside a data centre?"
       ],
-      "text": "Inside a data centre are rows of server racks: computers that run applications and websites, store data and process requests. They are supported by:\n- networking equipment that connects the servers to the internet\n- power systems, including backup power, that keep everything running 24/7\n- cooling systems that remove the heat the equipment produces\n- physical and digital security.\n\nData centres are generally operated by small, specialised teams and are designed to run reliably around the clock.",
+      "text": "Data centres are purpose-built facilities that accommodate large numbers of computer servers, data storage systems and networking equipment.\n\nFortis Cerebrum One is being planned as a modern, efficient and responsibly designed data centre, incorporating advanced cooling technology, energy efficiency measures and a strong focus on minimising impacts on the surrounding environment and community.",
       "qualifications": [],
       "keywords": [
         "inside",
@@ -303,21 +1275,24 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Overview",
+        "url": "/#overview"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-what-is-data-centre"
+      ]
     },
     {
       "id": "ai",
-      "version": 1,
+      "version": 2,
       "title": "What does artificial intelligence have to do with it?",
       "questions": [
         "What does artificial intelligence have to do with it?"
       ],
-      "text": "Artificial intelligence, scientific research and other advanced digital technologies need substantial computing capacity. Modern data centres provide the infrastructure to support them.\n\nHigh-performance computing for AI produces more heat in a smaller space, which is one reason Fortis Cerebrum One proposes advanced liquid-to-chip cooling.",
+      "text": "AI, scientific research and advanced digital technologies require substantial computing capacity. Modern data centres provide the infrastructure needed to support these innovations.",
       "qualifications": [],
       "keywords": [
         "ai",
@@ -339,21 +1314,24 @@
       "status": "background",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Artificial intelligence and emerging technologies",
+        "url": "/#digital-world"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-why-need-ai"
+      ]
     },
     {
       "id": "why-stapylton",
-      "version": 1,
+      "version": 2,
       "title": "Why was Stapylton chosen?",
       "questions": [
         "Why was Stapylton chosen?"
       ],
-      "text": "The site has been identified for its potential to accommodate significant digital infrastructure within an established industrial area. It is embedded within the City of Gold Coast's Stapylton Industrial Area Expansion Investigation and offers:\n- proximity to major transport and infrastructure corridors\n- access to high-capacity electricity infrastructure\n- separation from established residential communities.\n\nLocating the facility in an appropriate industrial setting is a key part of the project's approach to reducing potential impacts on surrounding communities.",
+      "text": "The proposed site has been identified for its potential to accommodate significant digital infrastructure within an established industrial area.\n\nThe location is embedded within City of Gold Coast’s Stapylton Industrial Area Expansion Investigation and offers proximity to major transport and infrastructure corridors, access to high-capacity electricity infrastructure and separation from established residential communities.\n\nLocating the facility in an appropriate industrial setting is a key part of the project's approach to reducing potential impacts on surrounding communities.",
       "qualifications": [],
       "keywords": [
         "stapylton",
@@ -377,21 +1355,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Why Stapylton?",
+        "url": "/#overview"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-why-stapylton"
+      ]
     },
     {
       "id": "near-homes",
-      "version": 1,
+      "version": 2,
       "title": "Is the site close to homes?",
       "questions": [
         "Is the site close to homes?"
       ],
-      "text": "Fortis Cerebrum One is proposed within an established industrial and logistics corridor, away from established residential areas. Separation from residential communities was one of the reasons the site was identified.\n\nPotential impacts on neighbouring properties, including noise, lighting, traffic and visual amenity, will be considered as part of the design and environmental assessment.",
+      "text": "The location of a data centre is as important as its design.\n\nFortis Cerebrum One is proposed within an established industrial corridor, away from established residential areas.\n\nThe project will consider noise, traffic, visual amenity, landscaping, lighting and construction activity as part of its design and environmental assessment.\n\nThe aim is to create a facility that performs an important function while minimising disruption to the surrounding community.",
       "qualifications": [],
       "keywords": [
         "homes",
@@ -416,21 +1397,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Minimising community impacts",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-community-impacts"
+      ]
     },
     {
       "id": "electricity",
-      "version": 1,
+      "version": 2,
       "title": "How much electricity will it use, and where will it come from?",
       "questions": [
         "How much electricity will it use, and where will it come from?"
       ],
-      "text": "Data centres need significant electricity to operate. The project is planned to provide up to 1GW of critical compute capacity, and detailed energy requirements will be set out in the technical studies supporting the development application.\n\nFortis Cerebrum One aims to maximise the use of renewable electricity and to explore energy procurement that supports Australia's transition to a lower-emissions energy system. The site was also chosen for its access to high-capacity electricity infrastructure.",
+      "text": "Data centres require significant electricity to operate.\n\nFortis Cerebrum One aims to maximise the use of renewable electricity and explore opportunities for energy procurement that supports Australia's transition to a lower-emissions energy system.\n\nEnergy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation.",
       "qualifications": [],
       "keywords": [
         "electricity",
@@ -457,21 +1441,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Maximising renewable energy",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-renewable-energy"
+      ]
     },
     {
       "id": "renewable",
-      "version": 1,
+      "version": 2,
       "title": "Will the data centre use renewable energy?",
       "questions": [
         "Will the data centre use renewable energy?"
       ],
-      "text": "That is the aim. Fortis Cerebrum One aims to maximise the use of renewable electricity and explore opportunities for energy procurement that supports Australia's transition to a lower-emissions energy system.\n\nEnergy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation. Specific energy supply arrangements have not yet been announced.",
+      "text": "Data centres require significant electricity to operate.\n\nFortis Cerebrum One aims to maximise the use of renewable electricity and explore opportunities for energy procurement that supports Australia's transition to a lower-emissions energy system.\n\nEnergy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation.",
       "qualifications": [],
       "keywords": [
         "renewable",
@@ -494,21 +1481,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Maximising renewable energy",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-renewable-energy"
+      ]
     },
     {
       "id": "cooling",
-      "version": 1,
+      "version": 2,
       "title": "What is liquid-to-chip cooling?",
       "questions": [
         "What is liquid-to-chip cooling?"
       ],
-      "text": "Powerful computers generate heat and need effective cooling to run reliably. Traditionally, data centres cool equipment by blowing large volumes of chilled air through the server rooms.\n\nLiquid-to-chip cooling instead circulates a coolant through plates attached directly to the hottest components, carrying heat straight away from the chips. This can improve cooling efficiency and reduce reliance on conventional air-cooling, particularly for high-density computing such as AI.\n\nFortis Cerebrum One proposes to use this technology.",
+      "text": "Powerful computer systems generate heat and need effective cooling to operate reliably.\n\nFortis Cerebrum One proposes to incorporate advanced liquid-to-chip cooling technology, which transfers heat directly away from high-performance computing components.\n\nThis technology can improve cooling efficiency and reduce reliance on conventional air-cooling systems, particularly for high-density computing.",
       "qualifications": [],
       "keywords": [
         "cooling",
@@ -531,21 +1521,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Advanced liquid-to-chip cooling",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-cooling"
+      ]
     },
     {
       "id": "water",
-      "version": 1,
+      "version": 2,
       "title": "How much water will the data centre use?",
       "questions": [
         "How much water will the data centre use?"
       ],
-      "text": "Minimising water consumption is an important project objective. The proposed cooling approach will prioritise recirculation and non-consumptive water use, rather than relying on continuous consumption of fresh water for cooling.\n\nIn a closed-loop system, the same water or coolant circulates repeatedly instead of being used up. Detailed water management arrangements, including expected volumes, will be developed and assessed as part of the project's design and approvals process.",
+      "text": "Water is a valuable resource, and minimising water consumption is an important project objective.\n\nThe proposed cooling approach will prioritise recirculation and non-consumptive water use, rather than relying on continuous consumption of fresh water for cooling.\n\nDetailed water management arrangements will be developed and assessed as part of the project’s design and approvals process.",
       "qualifications": [],
       "keywords": [
         "water",
@@ -569,21 +1562,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Responsible water management",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-water"
+      ]
     },
     {
       "id": "noise",
-      "version": 1,
+      "version": 2,
       "title": "Will the data centre be noisy?",
       "questions": [
         "Will the data centre be noisy?"
       ],
-      "text": "Noise will be considered as part of the design and environmental assessment, along with traffic, visual amenity, landscaping, lighting and construction activity.\n\nThe facility is proposed in an established industrial corridor away from established residential areas, and the aim is a facility that works quietly in the background while minimising disruption to the surrounding community. Noise studies will be part of the technical assessments supporting the development application.",
+      "text": "The location of a data centre is as important as its design.\n\nFortis Cerebrum One is proposed within an established industrial corridor, away from established residential areas.\n\nThe project will consider noise, traffic, visual amenity, landscaping, lighting and construction activity as part of its design and environmental assessment.\n\nThe aim is to create a facility that performs an important function while minimising disruption to the surrounding community.",
       "qualifications": [],
       "keywords": [
         "noise",
@@ -616,21 +1612,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Minimising community impacts",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-community-impacts"
+      ]
     },
     {
       "id": "traffic",
-      "version": 1,
+      "version": 2,
       "title": "What about traffic and trucks?",
       "questions": [
         "What about traffic and trucks?"
       ],
-      "text": "Traffic and construction activity will be considered as part of the design and environmental assessment. The site offers proximity to major transport and infrastructure corridors, which helps keep project traffic on major routes.\n\nOnce operating, data centres generally have relatively small numbers of staff and vehicle movements compared with many other industrial uses. Construction traffic arrangements will be developed and assessed through the approvals process.",
+      "text": "The location of a data centre is as important as its design.\n\nFortis Cerebrum One is proposed within an established industrial corridor, away from established residential areas.\n\nThe project will consider noise, traffic, visual amenity, landscaping, lighting and construction activity as part of its design and environmental assessment.\n\nThe aim is to create a facility that performs an important function while minimising disruption to the surrounding community.",
       "qualifications": [],
       "keywords": [
         "traffic",
@@ -654,21 +1653,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Minimising community impacts",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-community-impacts"
+      ]
     },
     {
       "id": "construction",
-      "version": 1,
+      "version": 2,
       "title": "When would construction start, and how will it be managed?",
       "questions": [
         "When would construction start, and how will it be managed?"
       ],
-      "text": "Subject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence from 2028 onwards, with initial commissioning targeted for 2031.\n\nConstruction activity, including noise, dust, hours and truck movements, will be considered in the environmental assessment, and management measures will be established through the approvals process.",
+      "text": "2028 onwards Construction\nSubject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence.\n\n2031 Target commissioning\nInitial commissioning and commencement of operations are targeted for 2031.",
       "qualifications": [],
       "keywords": [
         "construction",
@@ -691,21 +1693,25 @@
       "status": "target",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: 2028 onwards",
+        "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-ms-construction",
+        "doc-ms-commissioning"
+      ]
     },
     {
       "id": "environment",
-      "version": 1,
+      "version": 2,
       "title": "What about vegetation, wildlife and the environment?",
       "questions": [
         "What about vegetation, wildlife and the environment?"
       ],
-      "text": "Fortis Cerebrum One will be subject to relevant planning and environmental assessment processes. These help identify potential impacts, inform the design and establish appropriate management measures.\n\nThe project is being planned with a focus on energy efficiency, responsible resource management and minimising impacts on the surrounding environment and community. Findings from environmental investigations will be shared as the proposal progresses.",
+      "text": "Fortis Cerebrum One will be subject to relevant planning and environmental assessment processes.\n\nThese processes will help identify potential impacts, inform the project's design and establish appropriate management measures.\n\nWe are committed to engaging with the community, listening to concerns and providing clear information as the proposal progresses.",
       "qualifications": [],
       "keywords": [
         "environment",
@@ -732,21 +1738,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Our commitment to the community",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-commitment"
+      ]
     },
     {
       "id": "jobs",
-      "version": 1,
+      "version": 2,
       "title": "Will the project create local jobs?",
       "questions": [
         "Will the project create local jobs?"
       ],
-      "text": "A project of this scale involves construction work and ongoing operational roles, and data centre infrastructure can support local industries and businesses that need advanced computing services.\n\nEstimates of job numbers and economic benefits have not yet been published. They will be developed as part of the project planning and shared with the community.",
+      "text": "Australia's digital economy is growing.\n\nMore people are using cloud-based services. Businesses are adopting increasingly sophisticated digital technologies. Artificial intelligence is creating new demand for high-performance computing.\n\nAll of this requires physical infrastructure.\n\nJust as our communities need reliable electricity, water and transport networks, our digital economy needs data centres to store, process and move information.\n\nDeveloping modern data centre infrastructure in Australia can also help strengthen our digital capability, support local industries and provide opportunities for businesses to access advanced computing services.",
       "qualifications": [],
       "keywords": [
         "jobs",
@@ -771,21 +1780,24 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Why do we need more data centres?",
+        "url": "/#digital-world"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-why-more"
+      ]
     },
     {
       "id": "security",
-      "version": 1,
+      "version": 2,
       "title": "Is the data centre safe and secure?",
       "questions": [
         "Is the data centre safe and secure?"
       ],
-      "text": "Fortis Cerebrum One is being planned to incorporate high standards of engineering, operational reliability, safety and security. Its design will be informed by contemporary data centre technologies and relevant industry standards.\n\nData centres are generally secure, access-controlled facilities, because they hold information that hospitals, banks, governments and businesses depend on.",
+      "text": "Fortis Cerebrum One is being planned to incorporate high standards of engineering, operational reliability, safety and security.\n\nIts design will be informed by contemporary data centre technologies and relevant industry standards, with an emphasis on efficient operation, long-term performance and responsible site management.",
       "qualifications": [],
       "keywords": [
         "safe",
@@ -808,21 +1820,24 @@
       "status": "proposed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Built to a high standard",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-standards"
+      ]
     },
     {
       "id": "when",
-      "version": 1,
+      "version": 2,
       "title": "What is the project timeline?",
       "questions": [
         "What is the project timeline?"
       ],
-      "text": "The indicative timeline is:\n- Early 2027: community consultation\n- Mid-2027: development application lodged\n- 2027 to 2028: development assessment by the relevant authorities\n- Mid-2028: target development approval\n- 2028 onwards: construction, subject to approvals\n- 2031: target commissioning and start of operations.\n\nTiming is indicative and subject to approvals and project readiness.",
+      "text": "Fortis Cerebrum One is in the early stages of planning and development.\n\nOver the coming years, the project will progress through community consultation, detailed technical studies, development assessment and, subject to approvals, construction and commissioning.\n\nWe are committed to keeping the community informed throughout this process and providing opportunities for questions and feedback.\n\nEarly 2027 Community consultation\nEngage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.\n\nMid-2027 Development application\nLodge the proposed development application, supported by relevant technical, planning and environmental assessments.\n\n2027–2028 Development assessment\nThe relevant authorities assess the application, including consideration of potential environmental, infrastructure and community impacts.\n\nMid-2028 Target development approval\nSubject to the statutory assessment process, the project is targeting development approval by mid-2028.\n\n2028 onwards Construction\nSubject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence.\n\n2031 Target commissioning\nInitial commissioning and commencement of operations are targeted for 2031.",
       "qualifications": [],
       "keywords": [
         "when",
@@ -855,21 +1870,25 @@
       "status": "target",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-timeline-intro",
+        "timeline-milestones"
+      ]
     },
     {
       "id": "assessment",
-      "version": 1,
+      "version": 2,
       "title": "How will the development be assessed?",
       "questions": [
         "How will the development be assessed?"
       ],
-      "text": "The project will lodge a development application supported by technical, planning and environmental assessments. The relevant authorities will then assess the application, including potential environmental, infrastructure and community impacts.\n\nThese processes help identify potential impacts, inform the project design and establish appropriate management measures.",
+      "text": "Fortis Cerebrum One will be subject to relevant planning and environmental assessment processes.\n\nThese processes will help identify potential impacts, inform the project's design and establish appropriate management measures.\n\nWe are committed to engaging with the community, listening to concerns and providing clear information as the proposal progresses.\n\nMid-2027 Development application\nLodge the proposed development application, supported by relevant technical, planning and environmental assessments.\n\n2027–2028 Development assessment\nThe relevant authorities assess the application, including consideration of potential environmental, infrastructure and community impacts.",
       "qualifications": [],
       "keywords": [
         "assess",
@@ -895,21 +1914,26 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Our commitment to the community",
+        "url": "/#responsible-design"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "design-commitment",
+        "doc-ms-da",
+        "doc-ms-assessment"
+      ]
     },
     {
       "id": "formal-submission",
-      "version": 1,
+      "version": 2,
       "title": "Can I make a formal submission?",
       "questions": [
         "Can I make a formal submission?"
       ],
-      "text": "Opportunities to make formal submissions are part of the statutory assessment process and will be advertised by the relevant authority once the development application is lodged.\n\nIn the meantime, you can share your views through the \"Have your say\" survey on this website. Your feedback will help inform the project as it progresses.",
+      "text": "Fortis Cerebrum One is in the early stages of planning and development.\n\nOver the coming years, the project will progress through community consultation, detailed technical studies, development assessment and, subject to approvals, construction and commissioning.\n\nWe are committed to keeping the community informed throughout this process and providing opportunities for questions and feedback.\n\nEarly 2027 Community consultation\nEngage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.",
       "qualifications": [],
       "keywords": [
         "submission",
@@ -931,21 +1955,25 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-timeline-intro",
+        "doc-ms-consultation"
+      ]
     },
     {
       "id": "site-plans",
-      "version": 1,
+      "version": 2,
       "title": "Where can I see the designs and site plans?",
       "questions": [
         "Where can I see the designs and site plans?"
       ],
-      "text": "Detailed designs and site plans are still being developed through technical studies. They will be shared as the proposal progresses and will form part of the development application.\n\nRegister through \"Stay connected\" to be notified when more project information becomes available.",
+      "text": "Fortis Cerebrum One is in the early stages of planning and development.\n\nOver the coming years, the project will progress through community consultation, detailed technical studies, development assessment and, subject to approvals, construction and commissioning.\n\nWe are committed to keeping the community informed throughout this process and providing opportunities for questions and feedback.\n\nMid-2027 Development application\nLodge the proposed development application, supported by relevant technical, planning and environmental assessments.",
       "qualifications": [],
       "keywords": [
         "plans",
@@ -968,21 +1996,25 @@
       "status": "under-assessment",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Project timeline",
+        "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-timeline-intro",
+        "doc-ms-da"
+      ]
     },
     {
       "id": "have-your-say",
-      "version": 1,
+      "version": 2,
       "title": "How can I share my views?",
       "questions": [
         "How can I share my views?"
       ],
-      "text": "Complete the \"Have your say\" survey on this website. It takes a few minutes: you confirm your details with a code sent by email or SMS, then answer ten short questions.\n\nYour feedback will help inform the project, and you will also be added to the project updates list.",
+      "text": "We would love to hear from you. Please complete the following survey.",
       "qualifications": [],
       "keywords": [
         "have your say",
@@ -1004,21 +2036,24 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Have your say",
+        "url": "/#have-your-say"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-hys"
+      ]
     },
     {
       "id": "stay-connected",
-      "version": 1,
+      "version": 2,
       "title": "How can I get project updates?",
       "questions": [
         "How can I get project updates?"
       ],
-      "text": "Register through \"Stay connected\" at the bottom of this page to receive updates about community consultation opportunities, planning milestones and other project news.\n\nThe project is committed to engaging with the community, listening to concerns and providing clear information as the proposal progresses.",
+      "text": "We want to keep our community informed as Fortis Cerebrum One progresses.\n\nRegister below to receive updates about the proposed development, including community consultation opportunities, planning milestones and other important project news.",
       "qualifications": [],
       "keywords": [
         "updates",
@@ -1041,21 +2076,24 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
+        "label": "Website: Stay connected",
+        "url": "/#stay-connected"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-stay"
+      ]
     },
     {
       "id": "contact",
-      "version": 1,
+      "version": 2,
       "title": "How can I speak with the project team?",
       "questions": [
         "How can I speak with the project team?"
       ],
-      "text": "In the \"Have your say\" survey, choose \"Yes, I'd like to speak directly with the project team\" in the final question, so the project team knows you would like to be contacted.\n\nCommunity consultation is planned for early 2027 and will include opportunities to engage with residents, businesses and stakeholders.",
+      "text": "Early 2027 Community consultation\nEngage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.\n\nWe want to keep our community informed as Fortis Cerebrum One progresses.\n\nRegister below to receive updates about the proposed development, including community consultation opportunities, planning milestones and other important project news.",
       "qualifications": [],
       "keywords": [
         "contact",
@@ -1079,280 +2117,16 @@
       "status": "confirmed",
       "approval": "published",
       "source": {
-        "label": "Website: Ask a question",
-        "url": "/#ask-a-question"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "site-overview",
-      "version": 1,
-      "title": "Overview: Powering Australia’s growing digital economy",
-      "questions": [
-        "What is the Fortis Cerebrum One proposal?",
-        "Where is the proposed data centre?"
-      ],
-      "text": "Fortis Cerebrum One is a proposed data centre development at 50 Johnstone Road, Stapylton, strategically located within the northern Gold Coast's established industrial and logistics corridor.\n\nDesigned to support Australia's growing digital economy, the project will provide 1GW of critical compute infrastructure to power the technologies, services and innovations we rely on every day.",
-      "qualifications": [],
-      "keywords": [
-        "overview",
-        "johnstone road",
-        "stapylton",
-        "1gw",
-        "location",
-        "address",
-        "industrial",
-        "logistics corridor"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "proposed",
-      "approval": "published",
-      "source": {
-        "label": "Website: Overview",
-        "url": "/#overview"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-renewable-energy",
-      "version": 1,
-      "title": "Responsible design: Maximising renewable energy",
-      "questions": [
-        "How will the project approach renewable energy and emissions?",
-        "Where will the power come from?"
-      ],
-      "text": "Data centres require significant electricity to operate.\n\nFortis Cerebrum One aims to maximise the use of renewable electricity and explore opportunities for energy procurement that supports Australia's transition to a lower-emissions energy system.\n\nEnergy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation.",
-      "qualifications": [],
-      "keywords": [
-        "renewable",
-        "electricity",
-        "energy",
-        "power",
-        "grid",
-        "emissions",
-        "solar",
-        "wind",
-        "procurement"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "proposed",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-cooling",
-      "version": 1,
-      "title": "Responsible design: Advanced liquid-to-chip cooling",
-      "questions": [
-        "How will the data centre be cooled?",
-        "How does the cooling technology work?"
-      ],
-      "text": "Powerful computer systems generate heat and need effective cooling to operate reliably.\n\nFortis Cerebrum One proposes to incorporate advanced liquid-to-chip cooling technology, which transfers heat directly away from high-performance computing components.\n\nThis technology can improve cooling efficiency and reduce reliance on conventional air-cooling systems, particularly for high-density computing.",
-      "qualifications": [],
-      "keywords": [
-        "cooling",
-        "liquid",
-        "chip",
-        "heat",
-        "air cooling",
-        "chillers"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "proposed",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-water",
-      "version": 1,
-      "title": "Responsible design: Responsible water management",
-      "questions": [
-        "How will water be managed?",
-        "Will the data centre use a lot of water?"
-      ],
-      "text": "Water is a valuable resource, and minimising water consumption is an important project objective.\n\nThe proposed cooling approach will prioritise recirculation and non-consumptive water use, rather than relying on continuous consumption of fresh water for cooling.\n\nDetailed water management arrangements will be developed and assessed as part of the project's design and approvals process.",
-      "qualifications": [],
-      "keywords": [
-        "water",
-        "recirculation",
-        "consumption",
-        "fresh water",
-        "non-consumptive"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "under-assessment",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-community-impacts",
-      "version": 1,
-      "title": "Responsible design: Minimising community impacts",
-      "questions": [
-        "How will impacts on the community be minimised?",
-        "What about noise, traffic and lighting?"
-      ],
-      "text": "The location of a data centre is as important as its design.\n\nFortis Cerebrum One is proposed within an established industrial corridor, away from established residential areas.\n\nThe project will consider noise, traffic, visual amenity, landscaping, lighting and construction activity as part of its design and environmental assessment.\n\nThe aim is to create a facility that performs an important function while minimising disruption to the surrounding community.",
-      "qualifications": [],
-      "keywords": [
-        "community",
-        "impacts",
-        "noise",
-        "traffic",
-        "lighting",
-        "visual amenity",
-        "landscaping",
-        "construction",
-        "residential",
-        "hear",
-        "night"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "under-assessment",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-standards",
-      "version": 1,
-      "title": "Responsible design: Built to a high standard",
-      "questions": [
-        "Will the data centre be built to a high standard?",
-        "Is the data centre safe?"
-      ],
-      "text": "Fortis Cerebrum One is being planned to incorporate high standards of engineering, operational reliability, safety and security.\n\nIts design will be informed by contemporary data centre technologies and relevant industry standards, with an emphasis on efficient operation, long-term performance and responsible site management.",
-      "qualifications": [],
-      "keywords": [
-        "standards",
-        "engineering",
-        "reliability",
-        "safety",
-        "security"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "proposed",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "design-commitment",
-      "version": 1,
-      "title": "Responsible design: Our commitment",
-      "questions": [
-        "Will the project be assessed?",
-        "How will the community be engaged?"
-      ],
-      "text": "Fortis Cerebrum One will be subject to relevant planning and environmental assessment processes.\n\nThese processes will help identify potential impacts, inform the project's design and establish appropriate management measures.\n\nWe are committed to engaging with the community, listening to concerns and providing clear information as the proposal progresses.",
-      "qualifications": [],
-      "keywords": [
-        "assessment",
-        "environmental assessment",
-        "planning",
-        "engagement",
-        "community",
-        "consultation"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "confirmed",
-      "approval": "published",
-      "source": {
-        "label": "Website: Responsible design",
-        "url": "/#responsible-design"
-      },
-      "effectiveDate": "2026-12-01",
-      "supersedes": [],
-      "retired": false
-    },
-    {
-      "id": "timeline-milestones",
-      "version": 1,
-      "title": "Project timeline (indicative)",
-      "questions": [
-        "What are the project milestones?",
-        "When will the data centre open?",
-        "When is approval expected?"
-      ],
-      "text": "Early 2027: Community consultation. Engage with residents, businesses and stakeholders to introduce the proposal, explain its design principles and seek feedback to inform the development application.\n\nMid-2027: Development application. Lodge the proposed development application, supported by relevant technical, planning and environmental assessments.\n\n2027–2028: Development assessment. The relevant authorities assess the application, including consideration of potential environmental, infrastructure and community impacts.\n\nMid-2028: Target development approval. Subject to the statutory assessment process, the project is targeting development approval by mid-2028.\n\n2028 onwards: Construction. Subject to approvals and project readiness, construction of the data centre and supporting infrastructure is expected to commence.\n\n2031: Target commissioning. Initial commissioning and commencement of operations are targeted for 2031.\n\nTiming is indicative and subject to approvals and project readiness.",
-      "qualifications": [],
-      "keywords": [
-        "timeline",
-        "when",
-        "dates",
-        "2027",
-        "2028",
-        "2031",
-        "approval",
-        "construction",
-        "commissioning",
-        "consultation",
-        "development application",
-        "operating",
-        "start operating",
-        "operations",
-        "open",
-        "opening",
-        "community consultation"
-      ],
-      "topic": null,
-      "related": [],
-      "faq": false,
-      "status": "target",
-      "approval": "published",
-      "source": {
-        "label": "Website: Timeline",
+        "label": "Website: Early 2027",
         "url": "/#timeline"
       },
       "effectiveDate": "2026-12-01",
       "supersedes": [],
-      "retired": false
+      "retired": false,
+      "docRefs": [
+        "doc-ms-consultation",
+        "doc-stay"
+      ]
     },
     {
       "id": "water-v2",
@@ -1400,7 +2174,8 @@
       "supersedes": [
         "water"
       ],
-      "retired": false
+      "retired": true,
+      "retiredReason": "Not in the official document. Reinstate only once the wording is added to the official document."
     }
   ]
 }

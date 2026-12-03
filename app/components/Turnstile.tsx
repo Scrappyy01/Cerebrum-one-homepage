@@ -28,7 +28,9 @@ function loadTurnstile() {
     script.async = true;
     script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile missing')));
     script.onerror = () => {
+      // Allow another attempt
       scriptPromise = null;
+      script.remove();
       reject(new Error('Turnstile failed to load'));
     };
     document.head.appendChild(script);
@@ -53,6 +55,9 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
   const widgetId = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
   const [failed, setFailed] = useState(!SITE_KEY);
+  // Each failed load schedules another attempt, so the check can recover without reloading the page
+  // (which would lose what the visitor has typed)
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     onTokenRef.current = onToken;
@@ -65,29 +70,43 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
       return;
     }
     let cancelled = false;
+    let retryTimer = 0;
+    let resetTimer = 0;
     loadTurnstile()
       .then((api) => {
         if (cancelled || !ref.current) return;
+        setFailed(false);
         widgetId.current = api.render(ref.current, {
           sitekey: siteKey,
           // Match the site's current theme
           theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
           size: 'flexible',
+          retry: 'auto',
+          'refresh-expired': 'auto',
           callback: (token: string) => onTokenRef.current?.(token),
           'expired-callback': () => onTokenRef.current?.(null),
-          'error-callback': () => onTokenRef.current?.(null),
+          'error-callback': () => {
+            onTokenRef.current?.(null);
+            // Start a fresh check after an error
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => widgetId.current && window.turnstile?.reset(widgetId.current), 3000);
+          },
         });
       })
       .catch((err) => {
         console.error(err);
-        if (!cancelled) setFailed(true);
+        if (cancelled) return;
+        setFailed(true);
+        if (attempt < 12) retryTimer = window.setTimeout(() => setAttempt((a) => a + 1), 5000);
       });
     return () => {
       cancelled = true;
+      window.clearTimeout(retryTimer);
+      window.clearTimeout(resetTimer);
       if (widgetId.current) window.turnstile?.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, []);
+  }, [attempt]);
 
   // Fresh token after each submission
   const firstRender = useRef(true);
@@ -102,13 +121,16 @@ export default function Turnstile({ resetKey, onToken, className = '' }: Props) 
     }
   }, [resetKey]);
 
-  if (failed) {
-    return (
-      <p role="alert" className={`text-sm text-red-200 light:text-red-700 ${className}`}>
-        The security check could not load. Please refresh the page, or allow challenges.cloudflare.com if you use a
-        content blocker.
-      </p>
-    );
-  }
-  return <div ref={ref} className={`min-h-16.5 ${className}`} />;
+  // The container stays mounted, so a retry can render into it without touching the rest of the form
+  return (
+    <div className={className}>
+      {failed && (
+        <p role="alert" className="text-sm text-red-200 light:text-red-700">
+          The security check could not load. Please refresh the page, or allow challenges.cloudflare.com if you use a
+          content blocker.
+        </p>
+      )}
+      <div ref={ref} className={failed ? '' : 'min-h-16.5'} />
+    </div>
+  );
 }

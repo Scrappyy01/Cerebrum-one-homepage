@@ -86,13 +86,13 @@ function Card({ m }: { m: Milestone }) {
       className={`${CARD} h-full p-4 lg:text-center ${m.target ? 'border-brand-accent/80 bg-brand-accent/10' : ''}`}
     >
       <div className="flex flex-wrap items-center gap-2 lg:justify-center">
-        <p className="text-xs tracking-widest text-brand-accent-light">{m.when.toUpperCase()}</p>
+        <p className="uppercase text-xs tracking-widest text-brand-accent-light">{m.when}</p>
         {m.target && (
-          <span className="rounded-full bg-brand-accent px-2 py-0.5 text-[10px] tracking-widest text-onaccent">TARGET</span>
+          <span className="rounded-full bg-brand-accent px-2 py-0.5 text-xs tracking-widest text-onaccent">TARGET</span>
         )}
       </div>
       <h3 className="mt-1.5 text-base font-light text-white">{m.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/75 lg:text-xs">{m.body}</p>
+      <p className="mt-2 text-sm leading-relaxed text-white/75">{m.body}</p>
     </article>
   );
 }
@@ -130,7 +130,7 @@ export default function Timeline({ reveal }: SectionProps) {
           <div className="grid grid-cols-6 gap-4">
             {PHASES.map((p) => (
               <div key={p.label} style={{ gridColumn: `span ${p.span}` }} className="px-2">
-                <p className="text-[11px] tracking-[0.2em] text-white/55">{p.label.toUpperCase()}</p>
+                <p className="uppercase text-xs tracking-[0.2em] text-white/75">{p.label}</p>
                 <div className="mt-2 h-2 border-x border-t border-white/20" aria-hidden="true" />
               </div>
             ))}
@@ -174,7 +174,7 @@ export default function Timeline({ reveal }: SectionProps) {
           ))}
         </ol>
 
-        <p className="mt-6 text-xs text-white/50">Timing is indicative and subject to approvals and project readiness.</p>
+        <p className="mt-6 text-sm text-white/75">Timing is indicative and subject to approvals and project readiness.</p>
       </div>
     </div>
   );

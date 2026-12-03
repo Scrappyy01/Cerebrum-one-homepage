@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Ai, Briefcase, CloudStorage, Hospital, VideoPlay } from '@carbon/pictograms-react';
 import SectionHeader, { type SectionProps } from './SectionHeader';
 import DataHallVideo from './DataHallVideo';
-import AustraliaGlobe from './AustraliaGlobe';
+import GlobeExplorer from './GlobeExplorer';
 import { BIG_ICON, BODY, CARD, H3 } from './ui';
 
 type Item = { icon: ReactNode; title: string; body: string };
@@ -100,7 +100,7 @@ export default function DigitalWorld({ reveal }: SectionProps) {
 
       {/* Australia's digital infrastructure: interactive globe */}
       <div className={`${CARD} mt-4 p-6 text-left hover:border-brand-accent/40 md:p-8 ${reveal('delay-500')}`}>
-        <AustraliaGlobe />
+        <GlobeExplorer />
       </div>
 
       {/* The cloud has a physical home: full-bleed band that breaks out of the content column to the screen edges */}
