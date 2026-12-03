@@ -9,9 +9,9 @@ export const ICON_BADGE =
 
 // Large pictogram for feature cards (IBM Carbon pictograms, @carbon/pictograms-react): no circle,
 // soft glow. The card needs the `group` class for the hover lift.
-// Size: change the h-/w- values (14 = 56px, 16 = 64px, 20 = 80px).
+// Size: change the h-/w- values (11 = 44px, 13 = 52px, 14 = 56px, 16 = 64px).
 export const BIG_ICON =
-  'inline-flex text-brand-accent-light drop-shadow-[0_0_10px_rgba(31,138,224,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 [&>svg]:h-14 [&>svg]:w-14 md:[&>svg]:h-16 md:[&>svg]:w-16';
+  'inline-flex text-brand-accent-light drop-shadow-[0_0_10px_rgba(31,138,224,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 [&>svg]:h-11 [&>svg]:w-11 md:[&>svg]:h-13 md:[&>svg]:w-13';
 
 export const H2 = 'text-2xl font-light tracking-[0.2em] text-brand-accent-light md:text-4xl';
 export const H3 = 'text-sm tracking-widest text-brand-accent-light';

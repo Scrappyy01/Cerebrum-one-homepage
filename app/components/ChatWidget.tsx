@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { TEASER_QUESTIONS } from '@/lib/assistant/suggested';
 import { faqById } from '../content/faq';
+import AnswerSources from './AnswerSources';
 import BrainGlyph from './BrainGlyph';
 import Turnstile from './Turnstile';
 import useAssistant, { POPULAR } from './useAssistant';
@@ -10,7 +12,6 @@ import useAssistant, { POPULAR } from './useAssistant';
 // a teaser with suggested questions, and a chat panel. Shares its answers with "Ask a question".
 
 const GRADIENT = 'bg-linear-to-br from-brand-accent to-[#7857e1]';
-const TEASER_QUESTIONS = ['what-is-project', 'why-stapylton', 'water'];
 const TEASER_KEY = 'fco-assistant-teaser-dismissed';
 
 function SendIcon() {
@@ -225,6 +226,7 @@ export default function ChatWidget() {
                     <p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap text-white/90">
                       {m.content || <span className="animate-pulse text-brand-accent-light">Thinking…</span>}
                     </p>
+                    <AnswerSources sources={m.sources} onNavigate={() => setOpen(false)} />
                     {i === lastIndex && m.related && !busy && (
                       <div className="mt-3 space-y-2">
                         {m.related.map((id) => (
@@ -277,7 +279,7 @@ export default function ChatWidget() {
               </button>
             </div>
             <p className="mt-2 text-center text-[10px] text-onaccent/85">
-              {ai.enabled ? 'AI-generated answers from published project information.' : 'Answers from published project information.'}
+              {ai.enabled ? 'AI-generated answers from approved project information, with sources.' : 'Answers from published project information.'}
             </p>
           </form>
         </div>

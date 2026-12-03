@@ -99,12 +99,12 @@ export default function Overview({ reveal }: SectionProps) {
         className={`theme-dark relative mt-8 min-h-136 overflow-hidden border border-brand-accent/40 text-left shadow-[0_0_50px_rgba(31,138,224,0.25)] md:min-h-120 ${reveal('delay-200')}`}
       >
         <Image
-          src="/overview-masterplan.webp"
-          alt="Concept masterplan render: aerial view of the proposed data centre campus at sunset"
+          src="/Render_2 - Photo.jpg"
+          alt="Concept render: aerial view of the proposed data centre campus among trees, beside two lakes"
           fill
           sizes="(min-width: 1152px) 1152px, 100vw"
           // Portrait image in a landscape banner: show the band with the buildings and the sunset sky
-          className={`object-cover object-[50%_42%] transition-transform duration-6000 ease-out ${bannerInView ? 'scale-100' : 'scale-110'}`}
+          className={`object-cover object-[50%_42%] transition-transform duration-6000 ease-out ${bannerInView ? 'scale-100' : 'scale-110'} md:origin-left md:scale-[1.3]`}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 to-black/20 md:bg-linear-to-r md:from-black/90 md:via-black/65 md:to-transparent" />
         <figcaption className="relative flex min-h-136 flex-col justify-end p-6 md:min-h-120 md:w-3/5 md:justify-center md:p-12">
