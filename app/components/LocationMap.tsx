@@ -83,7 +83,7 @@ export default function LocationMap({ className = '' }: { className?: string }) 
           <text x="6" y="14" textAnchor="middle">N</text>
         </g>
       </svg>
-      <figcaption className="mt-3 flex flex-col gap-1 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <figcaption className="mt-3 flex flex-col gap-1 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
         <span>Indicative only, not to scale.</span>
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
           View {SITE_ADDRESS} on Google Maps

@@ -63,7 +63,7 @@ function GrowthBars({ bars, unit }: { bars: Bar[]; unit: string }) {
 
   return (
     <figure className="mt-5" role="img" aria-label={summary}>
-      <figcaption className="mb-3 text-xs text-white/60">{unit}</figcaption>
+      <figcaption className="mb-3 text-xs text-white/75">{unit}</figcaption>
       <div className="space-y-2.5" aria-hidden="true">
         {bars.map((b, i) => {
           const latest = i === bars.length - 1;
@@ -109,7 +109,7 @@ export default function WhyNow({ reveal, headingShadow, textShadow }: Props) {
               <span className={`${ICON_BADGE} h-10 w-10`}>
                 {d.icon}
               </span>
-              <h3 className="text-sm tracking-widest">{d.title.toUpperCase()}</h3>
+              <h3 className="uppercase text-sm tracking-widest">{d.title}</h3>
             </div>
             <p className="mt-5 flex items-baseline gap-3">
               <span className="text-5xl font-light text-white">{d.stat}</span>
@@ -132,7 +132,7 @@ export default function WhyNow({ reveal, headingShadow, textShadow }: Props) {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent md:bg-linear-to-r md:from-transparent md:to-black/40" />
-          <span className="absolute bottom-3 left-4 text-[11px] tracking-wider text-white/80">CONCEPT RENDER</span>
+          <span className="absolute bottom-3 left-4 text-xs tracking-wider text-white/80">CONCEPT RENDER</span>
         </div>
         <div className="p-6 md:col-span-3">
           <h3 className="text-sm tracking-widest text-brand-accent-light">WHY THE GOLD COAST</h3>
@@ -153,7 +153,7 @@ export default function WhyNow({ reveal, headingShadow, textShadow }: Props) {
         </div>
       </article>
 
-      <p className={`mt-4 text-xs text-white/50 ${reveal('delay-500')}`}>
+      <p className={`mt-4 text-sm text-white/75 ${reveal('delay-500')}`}>
         Sources: International Energy Agency, <cite>Energy and AI</cite> (2025); Australian Energy Market Operator, 2026
         Electricity Statement of Opportunities.
       </p>

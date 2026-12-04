@@ -27,7 +27,7 @@ const PRIORITIES: Priority[] = [
       "Energy efficiency and responsible electricity sourcing will be important considerations in the project's development and ongoing operation.",
     ],
     points: ['Renewable electricity', 'Energy efficiency', 'Lower-emissions transition'],
-    image: { src: '/hero-campus-exterior.webp', alt: 'Concept render of the campus with its electricity substation', position: '70% 40%' },
+    image: { src: '/Render_1 - Photo.jpg', alt: 'Concept render: aerial view of the proposed data centre campus beside a river', position: '50% 50%' },
   },
   {
     icon: <Snowflake />,
@@ -49,7 +49,7 @@ const PRIORITIES: Priority[] = [
       "Detailed water management arrangements will be developed and assessed as part of the project's design and approvals process.",
     ],
     points: ['Recirculation', 'Non-consumptive water use', 'Assessed through approvals'],
-    image: { src: '/hero-plant-room.webp', alt: 'Concept render of a cooling plant room with chilled water pipes', position: '20% 50%' },
+    image: { src: '/Render_2 - Photo.jpg', alt: 'Concept render: aerial view of the proposed data centre campus among trees, beside two lakes', position: '50% 50%' },
   },
   {
     icon: <Sustainability />,
@@ -106,7 +106,7 @@ function Detail({ p, index }: { p: Priority; index: number }) {
         <span className="absolute top-4 right-5 text-6xl font-light text-white/25 md:text-7xl" aria-hidden="true">
           {num(index)}
         </span>
-        <span className={`${BIG_ICON} absolute bottom-4 left-5 md:bottom-5 md:left-7 [&>svg]:h-16 [&>svg]:w-16 md:[&>svg]:h-20 md:[&>svg]:w-20`}>
+        <span className={`${BIG_ICON} absolute bottom-4 left-5 md:bottom-5 md:left-7 [&>svg]:h-11 [&>svg]:w-11 md:[&>svg]:h-13 md:[&>svg]:w-13`}>
           {p.icon}
         </span>
       </div>
@@ -168,10 +168,10 @@ export default function ResponsibleDesign({ reveal }: SectionProps) {
                       : 'border-brand-accent/30 bg-black/40 hover:border-brand-accent/70 hover:bg-brand-accent/10'
                   }`}
                 >
-                  <span className={`text-2xl font-light tabular-nums transition-colors ${selected ? 'text-brand-accent-light' : 'text-white/35'}`}>
+                  <span className={`text-2xl font-light tabular-nums transition-colors ${selected ? 'text-brand-accent-light' : 'text-white/55'}`}>
                     {num(i)}
                   </span>
-                  <span className={`${BIG_ICON} [&>svg]:h-10 [&>svg]:w-10 md:[&>svg]:h-11 md:[&>svg]:w-11`}>{p.icon}</span>
+                  <span className="inline-flex shrink-0 text-brand-accent-light drop-shadow-[0_0_8px_rgba(31,138,224,0.5)] [&>svg]:h-9 [&>svg]:w-9">{p.icon}</span>
                   <span className={`flex-1 text-base md:text-lg ${selected ? 'text-white' : 'text-white/80'}`}>{p.title}</span>
                   <span
                     className={`text-xl text-brand-accent-light transition-transform duration-300 ${selected ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-40'}`}

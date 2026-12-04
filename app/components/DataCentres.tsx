@@ -53,8 +53,8 @@ function FlowNode({ icon, title, body }: Item) {
   return (
     <div className={`${CARD} flex flex-col items-center p-4 text-center md:w-40`}>
       <span className={`${ICON_BADGE} h-11 w-11`}>{icon}</span>
-      <p className="mt-3 text-xs tracking-widest text-brand-accent-light">{title.toUpperCase()}</p>
-      <p className="mt-1 text-xs leading-snug text-white/70">{body}</p>
+      <p className="uppercase mt-3 text-xs tracking-widest text-brand-accent-light">{title}</p>
+      <p className="mt-1 text-sm leading-snug text-white/75">{body}</p>
     </div>
   );
 }
@@ -107,7 +107,7 @@ export default function DataCentres({ reveal, headingShadow, textShadow }: Props
             </ul>
           </div>
         </div>
-        <figcaption className="mt-3 text-xs text-white/60">
+        <figcaption className="mt-3 text-xs text-white/75">
           The answer travels back the same way, usually in a fraction of a second.
         </figcaption>
       </figure>
@@ -118,7 +118,7 @@ export default function DataCentres({ reveal, headingShadow, textShadow }: Props
         {USES.map((u) => (
           <article key={u.title} className={`${CARD} p-5`}>
             <span className={`${ICON_BADGE} h-10 w-10`}>{u.icon}</span>
-            <h4 className="mt-4 text-sm tracking-widest text-brand-accent-light">{u.title.toUpperCase()}</h4>
+            <h4 className="uppercase mt-4 text-sm tracking-widest text-brand-accent-light">{u.title}</h4>
             <p className="mt-2 text-sm leading-relaxed text-white/80">{u.body}</p>
           </article>
         ))}

@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { faqById } from '../content/faq';
+import AnswerSources from './AnswerSources';
 import BrainGlyph from './BrainGlyph';
 import Turnstile from './Turnstile';
 import useAssistant, { POPULAR } from './useAssistant';
 
 // Floating project assistant: a launcher that alternates between an "AI" badge and the brain symbol,
-// a teaser with suggested questions, and a chat panel. Shares its answers with "Ask a question".
+// and a chat panel that shows the suggested questions once opened (nothing pops up on its own, so the
+// page content is never covered). Shares its answers with "Ask a question".
 
 const GRADIENT = 'bg-linear-to-br from-brand-accent to-[#7857e1]';
-const TEASER_QUESTIONS = ['what-is-project', 'why-stapylton', 'water'];
-const TEASER_KEY = 'fco-assistant-teaser-dismissed';
 
 function SendIcon() {
   return (
@@ -52,29 +52,23 @@ function Option({ onClick, children, external = false }: { onClick: () => void; 
 export default function ChatWidget() {
   const { messages, busy, error, draft, setDraft, ask, askFaq, reset, ai } = useAssistant();
   const [open, setOpen] = useState(false);
-  const [teaser, setTeaser] = useState(false);
   const [showBrain, setShowBrain] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  // Closing with Esc returns focus to the launcher once it is visible again (it is hidden on phones while open)
+  const returnFocus = useRef(false);
+  useEffect(() => {
+    if (open || !returnFocus.current) return;
+    returnFocus.current = false;
+    launcherRef.current?.focus();
+  }, [open]);
 
   // Launcher alternates between the "AI" badge and the brain symbol
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setShowBrain((b) => !b), 3500);
     return () => window.clearInterval(id);
-  }, []);
-
-  // Suggested questions pop up a few seconds after the page loads, until dismissed this session
-  useEffect(() => {
-    let dismissed = false;
-    try {
-      dismissed = sessionStorage.getItem(TEASER_KEY) === '1';
-    } catch {
-      // Storage unavailable (private mode): show the teaser anyway
-    }
-    if (dismissed) return;
-    const id = window.setTimeout(() => setTeaser(true), 4000);
-    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -85,22 +79,16 @@ export default function ChatWidget() {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      returnFocus.current = true;
+      setOpen(false);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const dismissTeaser = () => {
-    setTeaser(false);
-    try {
-      sessionStorage.setItem(TEASER_KEY, '1');
-    } catch {
-      // Ignore: the teaser just shows again next visit
-    }
-  };
-
   const openWith = (action?: () => void) => {
-    dismissTeaser();
     setOpen(true);
     action?.();
   };
@@ -119,30 +107,6 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Teaser: suggested questions above the launcher */}
-      {teaser && !open && (
-        <div className="fixed right-5 bottom-24 z-40 flex max-w-[calc(100vw-2.5rem)] flex-col items-end gap-2 md:right-8 md:bottom-28">
-          <button
-            type="button"
-            onClick={dismissTeaser}
-            aria-label="Hide suggested questions"
-            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-white/80 text-xs text-black/70 hover:bg-white"
-          >
-            ✕
-          </button>
-          {TEASER_QUESTIONS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => openWith(() => askFaq(id))}
-              className="animate-teaser-in cursor-pointer rounded-lg border border-brand-accent/70 bg-brand-bg/95 px-3.5 py-2 text-left text-sm text-brand-accent-light shadow-[0_4px_16px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-colors hover:bg-brand-accent/20 hover:text-white"
-            >
-              {faqById(id)?.question}
-            </button>
-          ))}
-        </div>
-      )}
-
       {/* Chat panel: full screen on phones, floating window from sm up */}
       {open && (
         <div
@@ -155,10 +119,10 @@ export default function ChatWidget() {
             <Avatar />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-white">Project assistant</p>
-              <p className="truncate text-xs text-white/55">Fortis Cerebrum One</p>
+              <p className="truncate text-xs text-white/75">Fortis Cerebrum One</p>
             </div>
             {ai.enabled && (
-              <span className="rounded border border-white/60 px-1 text-[10px] font-semibold text-white" title="AI-generated answers">
+              <span className="rounded border border-white/60 px-1 text-xs font-semibold text-white" title="AI-generated answers">
                 AI
               </span>
             )}
@@ -191,7 +155,7 @@ export default function ChatWidget() {
             <div className="flex gap-2.5">
               <Avatar />
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-white/50">Project assistant</p>
+                <p className="text-xs text-white/75">Project assistant</p>
                 <p className="mt-1 text-sm leading-relaxed text-white/90">
                   Hi! I can answer questions about the proposed Fortis Cerebrum One data centre at Stapylton. What would
                   you like to know?
@@ -214,17 +178,18 @@ export default function ChatWidget() {
             {messages.map((m, i) =>
               m.role === 'user' ? (
                 <div key={i} className="flex flex-col items-end">
-                  <p className="text-xs text-white/50">You {m.time}</p>
+                  <p className="text-xs text-white/75">You {m.time}</p>
                   <p className="mt-1 max-w-[85%] rounded-xl rounded-tr-sm bg-white/90 px-3.5 py-2 text-sm text-[#0c1322] light:bg-brand-accent light:text-onaccent">{m.content}</p>
                 </div>
               ) : (
                 <div key={i} className="flex gap-2.5">
                   <Avatar />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-white/50">Project assistant {m.time}</p>
+                    <p className="text-xs text-white/75">Project assistant {m.time}</p>
                     <p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap text-white/90">
                       {m.content || <span className="animate-pulse text-brand-accent-light">Thinking…</span>}
                     </p>
+                    <AnswerSources sources={m.sources} onNavigate={() => setOpen(false)} />
                     {i === lastIndex && m.related && !busy && (
                       <div className="mt-3 space-y-2">
                         {m.related.map((id) => (
@@ -255,7 +220,7 @@ export default function ChatWidget() {
                 {error || 'Checking you’re not a robot. Your question will be sent automatically…'}
               </p>
             )}
-            <div className="flex items-center gap-2 rounded-lg bg-[#ffffff] px-3">
+            <div className="flex items-center gap-2 rounded-lg bg-[#ffffff] px-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
               <label htmlFor="widget-input" className="sr-only">Your question</label>
               <input
                 ref={inputRef}
@@ -265,7 +230,7 @@ export default function ChatWidget() {
                 maxLength={600}
                 placeholder="Hello! How can I help you?"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#0c1322] placeholder:text-[#0c1322]/45 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#0c1322] placeholder:text-[#0c1322]/60 focus:outline-none"
               />
               <button
                 type="submit"
@@ -276,8 +241,8 @@ export default function ChatWidget() {
                 <SendIcon />
               </button>
             </div>
-            <p className="mt-2 text-center text-[10px] text-onaccent/85">
-              {ai.enabled ? 'AI-generated answers from published project information.' : 'Answers from published project information.'}
+            <p className="mt-2 text-center text-xs text-onaccent/85">
+              {ai.enabled ? 'AI-generated answers from approved project information, with sources.' : 'Answers from published project information.'}
             </p>
           </form>
         </div>
@@ -285,6 +250,7 @@ export default function ChatWidget() {
 
       {/* Launcher */}
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => (open ? setOpen(false) : openWith())}
         aria-label={open ? 'Close the project assistant' : 'Open the project assistant'}

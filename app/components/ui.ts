@@ -9,9 +9,9 @@ export const ICON_BADGE =
 
 // Large pictogram for feature cards (IBM Carbon pictograms, @carbon/pictograms-react): no circle,
 // soft glow. The card needs the `group` class for the hover lift.
-// Size: change the h-/w- values (14 = 56px, 16 = 64px, 20 = 80px).
+// Size: change the h-/w- values (11 = 44px, 13 = 52px, 14 = 56px, 16 = 64px).
 export const BIG_ICON =
-  'inline-flex text-brand-accent-light drop-shadow-[0_0_10px_rgba(31,138,224,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 [&>svg]:h-14 [&>svg]:w-14 md:[&>svg]:h-16 md:[&>svg]:w-16';
+  'inline-flex text-brand-accent-light drop-shadow-[0_0_10px_rgba(31,138,224,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 [&>svg]:h-11 [&>svg]:w-11 md:[&>svg]:h-13 md:[&>svg]:w-13';
 
 export const H2 = 'text-2xl font-light tracking-[0.2em] text-brand-accent-light md:text-4xl';
 export const H3 = 'text-sm tracking-widest text-brand-accent-light';
@@ -25,8 +25,8 @@ export const SHADOW_GLOW = 'var(--text-shadow-glow)';
 export const SHADOW_MD = 'var(--text-shadow-md)';
 
 export const INPUT =
-  'w-full border border-brand-accent/30 bg-black/40 px-4 py-3 text-sm text-white backdrop-blur-sm placeholder:text-white/45 focus:border-brand-accent focus:outline-none';
-export const LABEL = 'mb-1.5 block text-xs tracking-widest text-white/70';
+  'min-h-12 w-full border border-brand-accent/30 bg-black/40 px-4 py-3 text-base text-white backdrop-blur-sm placeholder:text-white/60 focus:border-brand-accent';
+export const LABEL = 'mb-1.5 block text-sm tracking-widest text-white/80';
 export const BUTTON =
   'cursor-pointer border border-brand-accent px-8 py-3 text-sm tracking-widest text-brand-accent-light transition-colors duration-300 hover:bg-brand-accent hover:text-onaccent disabled:cursor-wait disabled:opacity-60';
 export const BUTTON_PRIMARY =

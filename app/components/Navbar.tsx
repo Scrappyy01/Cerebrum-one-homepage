@@ -38,17 +38,17 @@ export default function Navbar({ activeId }: { activeId?: string }) {
         </Link>
 
         <div className="flex items-center gap-4 xl:gap-6">
-        <div className="hidden items-center gap-5 text-[11px] tracking-wider xl:flex 2xl:gap-7 2xl:text-xs">
+        <div className="hidden items-center gap-5 text-xs tracking-wider xl:flex 2xl:gap-7 2xl:text-xs">
           {LINKS.map((l) => (
             <Link
               key={l.id}
               href={`/#${l.id}`}
               aria-current={activeId === l.id ? 'location' : undefined}
-              className={`whitespace-nowrap transition-colors duration-300 hover:text-brand-accent-light ${
+              className={`whitespace-nowrap uppercase transition-colors duration-300 hover:text-brand-accent-light ${
                 activeId === l.id ? 'text-brand-accent-light' : 'text-white'
               }`}
             >
-              {l.label.toUpperCase()}
+              {l.label}
             </Link>
           ))}
         </div>
@@ -77,11 +77,11 @@ export default function Navbar({ activeId }: { activeId?: string }) {
                 key={l.id}
                 href={`/#${l.id}`}
                 onClick={() => setOpen(false)}
-                className={`py-2 transition-colors duration-300 hover:text-brand-accent-light ${
+                className={`py-2 uppercase transition-colors duration-300 hover:text-brand-accent-light ${
                   activeId === l.id ? 'text-brand-accent-light' : 'text-white'
                 }`}
               >
-                {l.label.toUpperCase()}
+                {l.label}
               </Link>
             ))}
           </div>
