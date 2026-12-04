@@ -152,12 +152,9 @@ for (const [name, width, height, mobile] of [
   check(tag('menu link opens Register for updates'), (await evaluate(`${button('Register for updates')}?.getAttribute('aria-expanded')`)) === 'true' && (await evaluate(`!!document.querySelector('#sc-name')`)));
   await shot(`${name}-stay-open`);
 
-  // Globe collapsed, opens from its existing title
-  const globeBtn = `[...document.querySelectorAll('button[aria-expanded]')].find((b) => b.textContent.includes('GLOBAL HYPERSCALE DATA CENTRES'))`;
-  check(tag('globe and list start collapsed'), (await evaluate(`${globeBtn}?.getAttribute('aria-expanded')`)) === 'false' && !(await evaluate(`!!document.querySelector('#digital-world canvas')`)));
-  await evaluate(`${globeBtn}.scrollIntoView({ block: 'start' }); ${globeBtn}.click()`);
-  await wait(2500);
-  check(tag('title opens the globe and list'), (await evaluate(`${globeBtn}.getAttribute('aria-expanded')`)) === 'true' && (await evaluate(`!!document.querySelector('#digital-world canvas') && !!document.querySelector('#dc-search')`)));
+  // Globe and list are always shown (no toggle)
+  check(tag('globe and list are visible without opening anything'), await evaluate(`!!document.querySelector('#digital-world canvas') && !!document.querySelector('#dc-search')`));
+  check(tag('globe title is plain text, not a toggle'), !(await evaluate(`[...document.querySelectorAll('button[aria-expanded]')].some((b) => b.textContent.includes('GLOBAL HYPERSCALE'))`)));
   check(tag('globe filters have accessible names'), await evaluate(`[...document.querySelectorAll('#digital-world select')].every((s) => s.getAttribute('aria-label'))`));
   await shot(`${name}-globe-open`);
 

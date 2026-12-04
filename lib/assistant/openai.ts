@@ -101,7 +101,14 @@ async function* events(body: ReadableStream<Uint8Array>): AsyncGenerator<StreamE
           .map((l) => l.slice(5).trim())
           .join('');
         if (!data || data === '[DONE]') continue;
-        let event: { type?: string; delta?: string; message?: string; response?: { incomplete_details?: { reason?: string }; error?: { message?: string } } };
+        let event: {
+          type?: string;
+          delta?: string;
+          message?: string;
+          code?: string;
+          error?: { message?: string; code?: string };
+          response?: { incomplete_details?: { reason?: string }; error?: { message?: string; code?: string } };
+        };
         try {
           event = JSON.parse(data);
         } catch {
@@ -121,10 +128,17 @@ async function* events(body: ReadableStream<Uint8Array>): AsyncGenerator<StreamE
           case 'response.completed':
             yield { type: 'done' };
             return;
-          case 'response.failed':
-            throw new OpenAIError('unavailable', 502, event.response?.error?.message ?? 'Response failed');
-          case 'error':
-            throw new OpenAIError('unavailable', 502, event.message ?? 'Stream error');
+          case 'response.failed': {
+            const e = event.response?.error;
+            throw new OpenAIError('unavailable', 502, `${e?.code ? `${e.code}: ` : ''}${e?.message ?? 'Response failed'}`);
+          }
+          case 'error': {
+            // e.g. credit_balance_exhausted / insufficient_quota when the account has no credit
+            const code = event.code ?? event.error?.code;
+            const message = event.message ?? event.error?.message ?? 'Stream error';
+            const kind = /quota|credit|rate/i.test(`${code} ${message}`) ? 'rate-limit' : 'unavailable';
+            throw new OpenAIError(kind, kind === 'rate-limit' ? 429 : 502, `${code ? `${code}: ` : ''}${message}`);
+          }
         }
       }
     }

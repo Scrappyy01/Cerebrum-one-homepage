@@ -169,9 +169,23 @@ export default function Home() {
           <Timeline reveal={reveal('timeline')} />
         </section>
 
-        <section id="have-your-say" className={section}>
-          <div className="w-full max-w-3xl text-center">
-            <SectionHeader title="Have your say" reveal={reveal('have-your-say')} centered>
+        {/* Full-width photo band. It is only as tall as its text, so the photo is not zoomed in */}
+        <section id="have-your-say" className="theme-dark text-white relative flex items-center justify-center overflow-hidden px-5 py-24 sm:px-8 md:py-32">
+          <Image
+            src="/Have your say_01.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="object-cover object-[100%_55%]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.55))' }}
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-3xl text-center">
+            <SectionHeader title="Have your say" reveal={reveal('have-your-say')} centered highlight>
               <p>We would love to hear from you. Please complete the following survey.</p>
             </SectionHeader>
             <FormDisclosure sectionId="have-your-say" label="Have your say" className={`mt-8 ${reveal('have-your-say')('delay-300')}`}>
@@ -199,9 +213,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="stay-connected" className={section}>
-          <div className="w-full max-w-2xl text-center">
-            <SectionHeader title="Stay connected" reveal={reveal('stay-connected')}>
+        {/* Full-width photo band behind the whole section. It is darkened so the text stays readable in both themes */}
+        <section id="stay-connected" className={`theme-dark text-white relative overflow-hidden ${section}`}>
+          <Image
+            src="/Stay connected.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="object-cover object-[85%_55%]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.55))" }}
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-2xl text-center">
+            <SectionHeader title="Stay connected" reveal={reveal('stay-connected')} highlight>
               <p>We want to keep our community informed as Fortis Cerebrum One progresses.</p>
               <p>
                 Register below to receive updates about the proposed development, including community consultation
